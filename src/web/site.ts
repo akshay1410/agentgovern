@@ -244,6 +244,36 @@ function setupMenuState(): void {
   });
 }
 
+/** Highlight the "On this page" entry for the heading nearest the top of the window. */
+function setupToc(): void {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a[href^="#"]'));
+  if (links.length === 0 || !('IntersectionObserver' in window)) return;
+  const byId = new Map<string, HTMLAnchorElement>();
+  for (const link of links) byId.set(decodeURIComponent(link.hash.slice(1)), link);
+  const visible = new Set<string>();
+  const mark = (): void => {
+    const first = Array.from(byId.keys()).find((id) => visible.has(id));
+    for (const [id, link] of byId) {
+      if (id === first) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  };
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target.id);
+        else visible.delete(entry.target.id);
+      }
+      mark();
+    },
+    { rootMargin: '-80px 0px -65% 0px' },
+  );
+  for (const id of byId.keys()) {
+    const heading = document.getElementById(id);
+    if (heading) observer.observe(heading);
+  }
+}
+
 function ready(): void {
   for (const button of Array.from(document.querySelectorAll<HTMLButtonElement>('.theme-toggle'))) {
     button.addEventListener('click', () => setTheme(effective() === 'dark' ? 'light' : 'dark'));
@@ -255,6 +285,7 @@ function ready(): void {
   setupMenu();
   setupFilters();
   setupMenuState();
+  setupToc();
   revealHash();
   window.addEventListener('hashchange', revealHash);
 }

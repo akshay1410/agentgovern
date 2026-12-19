@@ -50,3 +50,17 @@ describe('published survey data', () => {
     expect(check).toContain('id="logs-input"');
   });
 });
+
+describe('connect page', () => {
+  const page = readFileSync('site/connect/index.html', 'utf8');
+  const version = (JSON.parse(readFileSync('package.json', 'utf8')) as { version: string }).version;
+  it('has the anchors other pages link to', () => {
+    for (const id of ['assistants', 'ci', 'local', 'prompts']) expect(page).toContain(`id="${id}"`);
+  });
+  it('pins the current version in every command', () => {
+    expect(page).toContain(`agentgovern@${version}`);
+    const pins = [...page.matchAll(/agentgovern@v?(\d+\.\d+\.\d+)/g)].map((m) => m[1]);
+    expect(pins.length).toBeGreaterThan(5);
+    expect(pins.every((p) => p === version)).toBe(true);
+  });
+});

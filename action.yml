@@ -8,7 +8,7 @@ branding:
 inputs:
   version:
     description: Version of the agentgovern package from npm to run.
-    default: '0.9.8'
+    default: '0.9.9'
   path:
     description: File or folder to check.
     default: .

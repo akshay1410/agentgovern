@@ -2,6 +2,13 @@
 
 All notable changes. The project is pre-1.0, so rules and output may change between 0.x releases. Dates are all 2026-12-18 up to 0.9.1, because the first nine versions were published on the first day.
 
+## 0.9.9
+
+- Site: a Connect page with copy-paste setup for VS Code Copilot, Claude Code, Claude Desktop, Cursor, Codex CLI and Gemini CLI, plus CI (GitHub Actions, GitLab, any pipeline, pre-commit), local use and prompts to try.
+- Site: the survey is a chart with headline numbers, and the same numbers appear on the home page.
+- Site: the Learn, Help and Connect pages have an "On this page" column; headers, cards and tables got a visual pass.
+- Web: the Log tab opens a file or takes a dropped file, like the Config tab.
+
 ## 0.9.8
 
 - Web: the check page has a Log tab. Paste or drop a JSON-lines log to see what share of records carry each answer, the gaps, and any credentials in it. Nothing leaves the tab. `#logs-example` opens it with a sample.

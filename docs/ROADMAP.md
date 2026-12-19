@@ -24,6 +24,12 @@ unless you opt in (`probe`, `packages`, `--judge`). A check, not a guarantee.
 - A pull request comment from the GitHub Action, and "only what changed since main".
 - `apc fix` covering more rules.
 
+## Done in 0.9.9
+
+- Connect page: set up in an AI assistant, CI or locally, with prompts to try.
+- Survey chart and headline numbers on the Learn and home pages.
+- Log tab accepts a file.
+
 ## Done in 0.9.8
 
 - `apc logs` and a Log tab on the check page: how complete an agent or gateway log is.

@@ -144,9 +144,10 @@ xclip -selection clipboard &lt; ~/.config/Code/User/mcp.json</code></pre>
     <textarea id="logs-input" class="short" rows="12" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder='Paste records from an agent or gateway, one JSON object per line, for example:&#10;{"time":"...","user":"...","agent":"...","tool":"...","decision":"allow"}'></textarea>
     <div class="row">
       <button id="logs-sample" class="btn" type="button">Load a sample log</button>
+      <label class="btn file">Open a file<input id="logs-file" type="file" accept=".jsonl,.ndjson,.json,.log,.txt,application/json,text/plain"></label>
       <button id="logs-clear" class="btn ghost" type="button">Clear</button>
     </div>
-    <p class="hint">The log is read in this tab. It is not sent and not stored, and values are not shown back. Remove anything you do not want on screen first.</p>
+    <p class="hint">Open a file or drop one onto the box (up to 20 MB), or paste records. The log is read in this tab. It is not sent and not stored, and values are not shown back.</p>
   </section>
 
   <section class="results-pane" aria-live="polite" aria-label="Log results">

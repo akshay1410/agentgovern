@@ -1,0 +1,156 @@
+<!-- title: Connect AgentGovern to Copilot, Claude, Cursor, CI and your terminal | description: Plug AgentGovern into an AI assistant (Copilot, Claude Code, Claude Desktop, Cursor, Codex, Gemini CLI), a CI pipeline or your terminal in one step each. Same checks everywhere, no account, no key. -->
+<h1>Plug it in where you already work</h1>
+<p class="lead">One command in your assistant, one step in your pipeline, one line in your terminal. The same checks run in all three, on your machine, with no account and no API key.</p>
+
+<div class="plug-grid">
+  <div class="plug-card">{{icon:eye}}<h3>In your AI assistant</h3><p>Ask Copilot, Claude or Cursor to check its own setup. It calls the tool and reads you a short answer.</p><code class="way-cmd">npx -y agentgovern@0.9.9 mcp</code><a class="more" href="#assistants">Pick your assistant {{icon:arrow}}</a></div>
+  <div class="plug-card">{{icon:layers}}<h3>In your pipeline</h3><p>Fail a pull request on a high finding, and show the result in code scanning or the merge request.</p><code class="way-cmd">uses: akshay1410/agentgovern@v0.9.9</code><a class="more" href="#ci">Add it to CI {{icon:arrow}}</a></div>
+  <div class="plug-card">{{icon:terminal}}<h3>On your machine</h3><p>Scan a project or your home folder, get the exact fix, and keep a commit from adding a risky config.</p><code class="way-cmd">npx agentgovern .</code><a class="more" href="#local">Run it locally {{icon:arrow}}</a></div>
+</div>
+
+<h2 id="assistants">In an AI assistant</h2>
+<p>AgentGovern runs as a small MCP server over standard input and output. Your assistant starts it, asks it questions, and shows you the answer. The tool never calls a model and holds no key, so there is nothing to configure beyond the command. The version is pinned on purpose: the tool's own rule <code>APC-CT-001</code> flags an <code>npx</code> command with no version.</p>
+<ul class="clients" aria-label="Works with">
+  <li>VS Code, GitHub Copilot</li><li>Claude Code</li><li>Claude Desktop</li><li>Cursor</li><li>Codex CLI</li><li>Gemini CLI</li><li>Any MCP client</li>
+</ul>
+
+<div class="tabgroup">
+  <div data-label="VS Code (Copilot)">
+<p>Create <code>.vscode/mcp.json</code> in your project, or run <em>MCP: Add Server</em> from the command palette. Then open Copilot Chat in agent mode.</p>
+<pre data-title=".vscode/mcp.json"><code class="lang-json">{
+  "servers": {
+    "agentgovern": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "agentgovern@0.9.9", "mcp"]
+    }
+  }
+}</code></pre>
+  </div>
+  <div data-label="Claude Code">
+<pre data-title="Terminal"><code class="lang-bash">claude mcp add agentgovern -- npx -y agentgovern@0.9.9 mcp</code></pre>
+<p>Start a session in your project and ask the question below.</p>
+  </div>
+  <div data-label="Claude Desktop">
+<p>Add this under <code>mcpServers</code> in <code>claude_desktop_config.json</code>, then restart the app.</p>
+<pre data-title="claude_desktop_config.json"><code class="lang-json">{
+  "mcpServers": {
+    "agentgovern": {
+      "command": "npx",
+      "args": ["-y", "agentgovern@0.9.9", "mcp"]
+    }
+  }
+}</code></pre>
+  </div>
+  <div data-label="Cursor">
+<p>Add this to <code>.cursor/mcp.json</code> in your project, or to the global file in your home folder.</p>
+<pre data-title=".cursor/mcp.json"><code class="lang-json">{
+  "mcpServers": {
+    "agentgovern": {
+      "command": "npx",
+      "args": ["-y", "agentgovern@0.9.9", "mcp"]
+    }
+  }
+}</code></pre>
+  </div>
+  <div data-label="Codex CLI">
+<p>Add this to <code>~/.codex/config.toml</code>.</p>
+<pre data-title="~/.codex/config.toml"><code class="lang-text">[mcp_servers.agentgovern]
+command = "npx"
+args = ["-y", "agentgovern@0.9.9", "mcp"]</code></pre>
+  </div>
+  <div data-label="Gemini CLI">
+<p>Add this under <code>mcpServers</code> in <code>~/.gemini/settings.json</code>.</p>
+<pre data-title="~/.gemini/settings.json"><code class="lang-json">{
+  "mcpServers": {
+    "agentgovern": {
+      "command": "npx",
+      "args": ["-y", "agentgovern@0.9.9", "mcp"]
+    }
+  }
+}</code></pre>
+  </div>
+</div>
+<p>Any other client that can start an MCP server over standard input and output works the same way: the command is <code>npx -y agentgovern@0.9.9 mcp</code>. Some clients start the server outside your project, so name the folder in your question.</p>
+
+<h3>What your assistant can call</h3>
+<table class="plain">
+  <thead><tr><th>Tool</th><th>Ask it to</th></tr></thead>
+  <tbody>
+    <tr><td><code>check_config</code></td><td>Check the project, a path or a pasted config, and list what to fix first.</td></tr>
+    <tr><td><code>review_instructions</code></td><td>Read a skill, rules file or command before you follow it, and flag overrides, hidden actions and data sent out.</td></tr>
+    <tr><td><code>explain_rule</code></td><td>Explain one rule id and give the fix.</td></tr>
+    <tr><td><code>redact_config</code></td><td>Replace credentials so a config can go into an issue.</td></tr>
+  </tbody>
+</table>
+<p class="callout info">There is no token tool on purpose. Pasting an access token into a chat sends it to the model provider, so tokens are checked in the <a href="../check/#token">browser page</a> or the terminal, where they stay on your machine.</p>
+
+<h2 id="prompts">Prompts to try</h2>
+<ul class="prompt-list">
+  <li><q>Check my MCP setup with agentgovern.</q><span>Reads the project's MCP and agent files and lists the findings, worst first.</span></li>
+  <li><q>Review this SKILL.md with agentgovern before I install it.</q><span>Lists lines that look like an override, a hidden action or data sent out, then asks you six questions about meaning.</span></li>
+  <li><q>Why did APC-CT-004 fire, and how do I fix it?</q><span>Explains the rule and the change to make.</span></li>
+  <li><q>Redact my config so I can paste it into an issue.</q><span>Returns the config with every credential replaced.</span></li>
+</ul>
+
+<h2 id="ci">In your pipeline</h2>
+<p>Run the check on every pull request so a risky config never merges. The result goes to the job summary, optionally to code scanning as SARIF, and the build fails at the level you choose.</p>
+<div class="tabgroup">
+  <div data-label="GitHub Actions">
+<pre data-title=".github/workflows/agentgovern.yml"><code class="lang-yaml">name: Agent config check
+on: [pull_request]
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  agentgovern:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: akshay1410/agentgovern@v0.9.9
+        with:
+          fail-on: high
+          upload-sarif: true</code></pre>
+  </div>
+  <div data-label="GitLab">
+<pre data-title=".gitlab-ci.yml"><code class="lang-yaml">agent-config-check:
+  image: node:22-alpine
+  script:
+    - npx --yes agentgovern@0.9.9 . --format gitlab > gl-code-quality-report.json || true
+    - npx --yes agentgovern@0.9.9 . --fail-on high
+  artifacts:
+    when: always
+    reports:
+      codequality: gl-code-quality-report.json</code></pre>
+  </div>
+  <div data-label="Any other pipeline">
+<pre data-title="Terminal"><code class="lang-bash"># fail the build on a high-severity finding
+npx agentgovern@0.9.9 . --fail-on high
+
+# a Markdown report to paste into a pull request
+npx agentgovern@0.9.9 . --format markdown
+
+# JUnit for Jenkins, Azure Pipelines, CodeBuild and CircleCI
+npx agentgovern@0.9.9 . --format junit > agentgovern-junit.xml</code></pre>
+  </div>
+  <div data-label="pre-commit">
+<p>Checks only the agent config, skill and instruction files in the commit. Needs Node 20 or later.</p>
+<pre data-title=".pre-commit-config.yaml"><code class="lang-yaml">repos:
+  - repo: https://github.com/akshay1410/agentgovern
+    rev: v0.9.9
+    hooks:
+      - id: agentgovern</code></pre>
+  </div>
+</div>
+<p>More pipelines and the options are in the <a href="../use/#ci-agents">command line guide</a>.</p>
+
+<h2 id="local">On your machine</h2>
+<ol class="steps-row">
+  <li><strong>Run it</strong><span>No install. Needs Node 20 or later.</span><code>npx agentgovern .</code></li>
+  <li><strong>Read the fix</strong><span>Each finding says why and what to change.</span><code>npx agentgovern explain APC-ID-001</code></li>
+  <li><strong>Open the page</strong><span>The web check, served from your own machine.</span><code>npx agentgovern serve</code></li>
+  <li><strong>Check a log</strong><span>How much a log can prove about what an agent did.</span><code>npx agentgovern logs agent.jsonl</code></li>
+</ol>
+<p><code>apc</code> is the short name for the same command once it is installed. Nothing is sent anywhere unless you opt in to a lookup (<code>probe</code>, <code>packages</code> or <code>--judge</code>).</p>
+
+<p class="mt"><a class="btn primary" href="../check/">{{icon:braces}} Try it in the browser first</a> <a class="btn" href="../use/">Full command line guide {{icon:arrow}}</a></p>

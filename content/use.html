@@ -2,6 +2,13 @@
 <h1>Get started</h1>
 <p class="lead">Pick how you want to run the checks. All of them give the same findings and run on your machine. Nothing is uploaded unless you opt in to a lookup (<code>probe</code>, <code>packages</code> or <code>--judge</code>), and the command line and the web page use no AI model unless you pass <code>--judge</code>.</p>
 
+<div class="plug-grid">
+  <a class="plug-card" href="#terminal">{{icon:terminal}}<h3>Terminal</h3><p>Scan a project in one command.</p><code class="way-cmd">npx agentgovern .</code></a>
+  <a class="plug-card" href="../check/">{{icon:braces}}<h3>Browser</h3><p>Paste a config, token or log. Nothing is uploaded.</p><code class="way-cmd">agentgovern.org/check</code></a>
+  <a class="plug-card" href="../connect/#ci">{{icon:layers}}<h3>CI</h3><p>Fail a pull request on a high finding.</p><code class="way-cmd">--fail-on high</code></a>
+  <a class="plug-card" href="../connect/#assistants">{{icon:eye}}<h3>AI assistant</h3><p>Ask Copilot, Claude or Cursor in chat.</p><code class="way-cmd">npx agentgovern mcp</code></a>
+</div>
+
 <div class="tabgroup">
   <div data-label="Terminal" id="terminal">
 <div class="req">
@@ -108,7 +115,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: akshay1410/agentgovern@v0.9.8
+      - uses: akshay1410/agentgovern@v0.9.9
         with:
           fail-on: high
           upload-sarif: true</code></pre>
@@ -132,9 +139,9 @@ npx agentgovern . --format json | jq '.findings[] | .ruleId'</code></pre>
 <pre data-title=".gitlab-ci.yml"><code class="lang-yaml">agent-config-check:
   image: node:22-alpine
   script:
-    - npx --yes agentgovern@0.9.8 . --format gitlab > gl-code-quality-report.json || true
-    - npx --yes agentgovern@0.9.8 . --format junit > agentgovern-junit.xml || true
-    - npx --yes agentgovern@0.9.8 . --fail-on high
+    - npx --yes agentgovern@0.9.9 . --format gitlab > gl-code-quality-report.json || true
+    - npx --yes agentgovern@0.9.9 . --format junit > agentgovern-junit.xml || true
+    - npx --yes agentgovern@0.9.9 . --fail-on high
   artifacts:
     when: always
     reports:
@@ -147,8 +154,8 @@ npx agentgovern . --format json | jq '.findings[] | .ruleId'</code></pre>
   stages {
     stage('Agent config check') {
       steps {
-        sh 'npx --yes agentgovern@0.9.8 . --format junit > agentgovern-junit.xml || true'
-        sh 'npx --yes agentgovern@0.9.8 . --fail-on high'
+        sh 'npx --yes agentgovern@0.9.9 . --format junit > agentgovern-junit.xml || true'
+        sh 'npx --yes agentgovern@0.9.9 . --fail-on high'
       }
     }
   }
@@ -159,9 +166,9 @@ npx agentgovern . --format json | jq '.findings[] | .ruleId'</code></pre>
   </div>
   <div data-label="Azure Pipelines">
 <pre data-title="azure-pipelines.yml"><code class="lang-yaml">steps:
-  - script: npx --yes agentgovern@0.9.8 . --format junit > agentgovern-junit.xml || true
+  - script: npx --yes agentgovern@0.9.9 . --format junit > agentgovern-junit.xml || true
     displayName: Write the report
-  - script: npx --yes agentgovern@0.9.8 . --fail-on high
+  - script: npx --yes agentgovern@0.9.9 . --fail-on high
     displayName: Agent config check
   - task: PublishTestResults@2
     condition: succeededOrFailed()
@@ -174,8 +181,8 @@ npx agentgovern . --format json | jq '.findings[] | .ruleId'</code></pre>
 phases:
   build:
     commands:
-      - npx --yes agentgovern@0.9.8 . --format junit > agentgovern-junit.xml || true
-      - npx --yes agentgovern@0.9.8 . --fail-on high
+      - npx --yes agentgovern@0.9.9 . --format junit > agentgovern-junit.xml || true
+      - npx --yes agentgovern@0.9.9 . --fail-on high
 reports:
   agentgovern:
     files:
@@ -190,10 +197,10 @@ jobs:
       - image: cimg/node:22.12
     steps:
       - checkout
-      - run: npx --yes agentgovern@0.9.8 . --format junit > agentgovern-junit.xml || true
+      - run: npx --yes agentgovern@0.9.9 . --format junit > agentgovern-junit.xml || true
       - store_test_results:
           path: agentgovern-junit.xml
-      - run: npx --yes agentgovern@0.9.8 . --fail-on high
+      - run: npx --yes agentgovern@0.9.9 . --fail-on high
 workflows:
   check:
     jobs: [agent-config-check]</code></pre>
@@ -208,7 +215,7 @@ docker run --rm -v "$PWD:/work:ro" agentgovern . --fail-on high</code></pre>
 <p>The repository ships a hook. It checks only the MCP, agent, skill and instruction files in the commit, runs the npm package pinned to the same version as <code>rev</code>, and needs Node 20 or later on the path.</p>
 <pre data-title=".pre-commit-config.yaml"><code class="lang-yaml">repos:
   - repo: https://github.com/akshay1410/agentgovern
-    rev: v0.9.8
+    rev: v0.9.9
     hooks:
       - id: agentgovern</code></pre>
 <p>To scan the whole project on every commit instead, use a local hook:</p>
@@ -217,7 +224,7 @@ docker run --rm -v "$PWD:/work:ro" agentgovern . --fail-on high</code></pre>
     hooks:
       - id: agentgovern
         name: Agent config check
-        entry: npx --yes agentgovern@0.9.8 . --fail-on high
+        entry: npx --yes agentgovern@0.9.9 . --fail-on high
         language: system
         pass_filenames: false
         files: (^|/)(mcp\.json|settings\.json)$</code></pre>
@@ -261,14 +268,14 @@ npx agentgovern verify</code></pre>
     "agentgovern": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "agentgovern@0.9.8", "mcp"]
+      "args": ["-y", "agentgovern@0.9.9", "mcp"]
     }
   }
 }</code></pre>
 <p>Open Copilot Chat in agent mode, then ask: <em>Check my MCP setup with agentgovern.</em></p>
   </div>
   <div data-label="Claude Code">
-<pre data-title="Terminal"><code class="lang-bash">claude mcp add agentgovern -- npx -y agentgovern@0.9.8 mcp</code></pre>
+<pre data-title="Terminal"><code class="lang-bash">claude mcp add agentgovern -- npx -y agentgovern@0.9.9 mcp</code></pre>
 <p>Then ask: <em>Check my MCP setup.</em></p>
   </div>
   <div data-label="Claude Desktop or Cursor">
@@ -277,14 +284,14 @@ npx agentgovern verify</code></pre>
   "mcpServers": {
     "agentgovern": {
       "command": "npx",
-      "args": ["-y", "agentgovern@0.9.8", "mcp"]
+      "args": ["-y", "agentgovern@0.9.9", "mcp"]
     }
   }
 }</code></pre>
 <p>Restart the app. Some clients start the server outside your project, so name the folder or paste the config in your question.</p>
   </div>
 </div>
-<p>Any other client that can start an MCP server over standard input and output works the same way: the command is <code>npx -y agentgovern@0.9.8 mcp</code>.</p>
+<p>Any other client that can start an MCP server over standard input and output works the same way: the command is <code>npx -y agentgovern@0.9.9 mcp</code>.</p>
 
 <h2>What the assistant can call</h2>
 <table class="plain">

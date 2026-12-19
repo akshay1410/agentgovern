@@ -67,6 +67,17 @@ interface NavItem {
 const NAV: NavItem[] = [
   { label: 'Check', href: 'check/', page: 'check' },
   {
+    label: 'Connect',
+    href: 'connect/',
+    page: 'connect',
+    children: [
+      { label: 'AI assistants', href: 'connect/#assistants' },
+      { label: 'CI pipelines', href: 'connect/#ci' },
+      { label: 'On your machine', href: 'connect/#local' },
+      { label: 'Prompts to try', href: 'connect/#prompts' },
+    ],
+  },
+  {
     label: 'Get started',
     href: 'use/',
     page: 'use',
@@ -74,7 +85,7 @@ const NAV: NavItem[] = [
       { label: 'Terminal', href: 'use/#terminal' },
       { label: 'Browser', href: 'use/#browser' },
       { label: 'CI and build agents', href: 'use/#ci-agents' },
-      { label: 'AI assistant', href: 'use/#ai' },
+      { label: 'AI assistant', href: 'connect/#assistants' },
       { label: 'Reference', href: 'use/#reference' },
     ],
   },
@@ -218,18 +229,31 @@ interface SurveyData {
   rules: Record<string, number>;
 }
 
-/** Published survey numbers, from data/survey.json. Counts only: no file contents, names or repositories. */
+const SURVEY: SurveyData = JSON.parse(readFileSync('data/survey.json', 'utf8')) as SurveyData;
+const surveyPct = (n: number): number => Math.round((n / SURVEY.files) * 100);
+
+/** Big numbers from the published survey. Counts only: no file contents, names or repositories. */
+function surveyStats(): string {
+  const unpinned = SURVEY.rules['APC-CT-001'] ?? 0;
+  const secret = SURVEY.rules['APC-ID-001'] ?? 0;
+  const tile = (tone: string, big: string, text: string): string =>
+    `<div class="stat ${tone}"><b>${big}</b><span>${text}</span></div>`;
+  return `<div class="stats">${tile('', String(SURVEY.files), 'public MCP configs checked')}${tile('bad', `${surveyPct(SURVEY.withHigh)}%`, `had at least one high finding (${SURVEY.withHigh} files)`)}${tile('warn', `${surveyPct(unpinned)}%`, 'start a server with no pinned version')}${tile('bad', `${surveyPct(secret)}%`, 'wrote a credential into the file')}</div>`;
+}
+
+/** Stat tiles, a bar chart of the share of files each rule fired in, and the method. */
 function surveyBlock(): string {
-  const data = JSON.parse(readFileSync('data/survey.json', 'utf8')) as SurveyData;
-  const pct = (n: number): string => `${Math.round((n / data.files) * 100)}%`;
-  const rows = Object.entries(data.rules)
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  const entries = Object.entries(SURVEY.rules).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const rows = entries
     .map(([id, n]) => {
       const rule = rules.find((r) => r.id === id);
-      return `<tr><th scope="row"><a href="../rules/#${id}">${id}</a></th><td data-label="Checks for">${rule ? inline(rule.covers) : ''}</td><td data-label="Files">${n}</td><td data-label="Share">${pct(n)}</td></tr>`;
+      const share = surveyPct(n);
+      const width = Math.max(1, Math.min(100, share));
+      const sev = rule?.severity ?? 'low';
+      return `<li><span class="bar-label"><a href="../rules/#${id}">${id}</a><small>${rule ? inline(rule.covers) : ''}</small></span><span class="bar-track" aria-hidden="true"><span class="bar-fill sev-${sev} bar-${width}"></span></span><span class="bar-val"><b>${share}%</b> <small>${n} files</small></span></li>`;
     })
     .join('');
-  return `<p><strong>${data.files}</strong> configs with MCP servers were checked on ${data.collectedOn} with version ${data.toolVersion}. <strong>${data.withHigh}</strong> (${pct(data.withHigh)}) had at least one high finding.</p><div class="table-wrap"><table class="plain"><thead><tr><th scope="col">Rule</th><th scope="col">Checks for</th><th scope="col">Files</th><th scope="col">Share of files</th></tr></thead><tbody>${rows}</tbody></table></div><p class="muted small">Source: ${data.source}. ${data.sampled} files were downloaded and ${data.skipped} were skipped because they could not be read or declared no servers. The sample is whatever search returned first, forks were left out, and only files committed to a repository were seen. It is a rough picture, not the state of every MCP user. Only counts are kept; no file, repository or value is stored or published.</p>`;
+  return `${surveyStats()}<figure class="barchart"><figcaption><strong>Share of configs each rule fired in</strong><span class="muted small">Bar colour is the rule's severity: <i class="key sev-high"></i>high <i class="key sev-medium"></i>medium <i class="key sev-low"></i>low</span></figcaption><ol class="bars">${rows}</ol></figure><p class="muted small">Source: ${SURVEY.source}, checked on ${SURVEY.collectedOn} with version ${SURVEY.toolVersion}. ${SURVEY.sampled} files were downloaded and ${SURVEY.skipped} were skipped because they could not be read or declared no servers. The sample is whatever search returned first, forks were left out, and only files committed to a repository were seen. It is a rough picture, not the state of every MCP user. Only counts are kept; no file, repository or value is stored or published.</p>`;
 }
 
 function macros(html: string): string {
@@ -238,6 +262,7 @@ function macros(html: string): string {
     .replace(/\{\{rule-sections\}\}/g, () => ruleSections())
     .replace(/\{\{owasp-table\}\}/g, () => owaspTable())
     .replace(/\{\{survey\}\}/g, () => surveyBlock())
+    .replace(/\{\{survey-stats\}\}/g, () => surveyStats())
     .replace(/\{\{icon:([a-z]+)\}\}/g, (_, name: string) => glyphSvg(name))
     .replace(/\{\{run:(risky|careful)\}\}/g, (_, name: string) => runExample(name))
     .replace(/\{\{run:token\}\}/g, () => runToken())
@@ -312,7 +337,7 @@ function footer(base: string): string {
         <a class="brand" href="${base || './'}"><span class="brand-mark">${glyphSvg('shield')}</span><span class="brand-name">AgentGovern</span></a>
         <p class="about">An open-source check for AI agent identity and permissions. It runs on your machine and sends nothing anywhere.</p>
       </div>
-      <div><h4>Get started</h4><ul>${link('Check a config', `${base}check/`)}${link('Check a token', `${base}check/#token`)}${link('Check a log', `${base}check/#logs`)}${link('Run it locally', `${base}use/#terminal`)}${link('Use with AI', `${base}use/#ai`)}${link('Command line', `${base}use/#reference`)}${link('Examples', `${base}learn/#examples`)}</ul></div>
+      <div><h4>Get started</h4><ul>${link('Check a config', `${base}check/`)}${link('Check a token', `${base}check/#token`)}${link('Check a log', `${base}check/#logs`)}${link('Run it locally', `${base}use/#terminal`)}${link('Connect your assistant', `${base}connect/#assistants`)}${link('Add it to CI', `${base}connect/#ci`)}${link('Command line', `${base}use/#reference`)}${link('Examples', `${base}learn/#examples`)}</ul></div>
       <div><h4>Learn</h4><ul>${link('How it works', `${base}learn/`)}${link('Rules', `${base}rules/`)}${link('Roadmap', `${base}help/#roadmap`)}${link('Help', `${base}help/`)}</ul></div>
       <div><h4>Project</h4><ul>${link('Source and issues', REPO, true)}${link('Report a problem', `${REPO}/issues/new/choose`, true)}${link('The articles', ARTICLES, true)}${link('Author site', AUTHOR_SITE, true)}${link('Five-control framework', FRAMEWORK, true)}${link('Licence: Apache-2.0', `${REPO}/blob/main/LICENSE`, true)}</ul></div>
     </div>
@@ -379,17 +404,40 @@ ${body}
 `;
 }
 
+/** Pages that get an "On this page" column. None of these use tab panels, so every heading is always visible. */
+const TOC_PAGES = new Set(['learn', 'help', 'connect']);
+
+const slug = (text: string): string =>
+  text
+    .replace(/<[^>]*>/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 48);
+
+/** Give every h2 an id and list them. */
+function withToc(body: string): { body: string; toc: string } {
+  const items: string[] = [];
+  const out = body.replace(/<h2( id="([^"]+)")?>([\s\S]*?)<\/h2>/g, (_m, _a, id: string | undefined, text: string) => {
+    const anchor = id ?? slug(text);
+    items.push(`<li><a href="#${anchor}">${text.replace(/<[^>]*>/g, '')}</a></li>`);
+    return `<h2 id="${anchor}">${text}</h2>`;
+  });
+  return { body: out, toc: items.length >= 4 ? `<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol>${items.join('')}</ol></aside>` : '' };
+}
+
 /** Documentation pages: pull the h1 and lead paragraph into a header band. */
-function docBody(body: string): string {
+function docBody(body: string, name: string): string {
   const h1 = /^\s*<h1>([\s\S]*?)<\/h1>\s*/.exec(body);
   if (!h1) return `  <main id="content" class="doc">\n${body}\n  </main>`;
   let rest = body.slice(h1[0].length);
   const lead = /^\s*<p class="lead">([\s\S]*?)<\/p>\s*/.exec(rest);
   if (lead) rest = rest.slice(lead[0].length);
-  return `  <div class="doc-hero"><div class="doc-hero-in"><div class="wrap"><h1>${h1[1]}</h1>${lead ? `<p class="lead">${lead[1]}</p>` : ''}</div></div></div>
-  <main id="content" class="doc">
-${rest}
-  </main>`;
+  let toc = '';
+  if (TOC_PAGES.has(name)) ({ body: rest, toc } = withToc(rest));
+  const hero = `  <div class="doc-hero"><div class="doc-hero-in"><div class="wrap"><h1>${h1[1]}</h1>${lead ? `<p class="lead">${lead[1]}</p>` : ''}</div></div></div>`;
+  if (toc === '') return `${hero}\n  <main id="content" class="doc">\n${rest}\n  </main>`;
+  return `${hero}\n  <div class="doc-layout">\n  <main id="content" class="doc">\n${rest}\n  </main>\n  ${toc}\n  </div>`;
 }
 
 let count = 0;
@@ -411,7 +459,7 @@ for (const file of readdirSync(CONTENT).filter((f) => f.endsWith('.html'))) {
     base,
     title,
     description,
-    body: isHome || isTool ? body : docBody(body),
+    body: isHome || isTool ? body : docBody(body, name),
     script: isTool,
     skipTarget: isHome || isTool ? 'main' : 'content',
     path: name === '404' ? null : isHome ? '' : `${name}/`,

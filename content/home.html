@@ -109,8 +109,8 @@
     <div class="ways-grid">
       <div class="way-card">{{icon:braces}}<h3>In the browser</h3><p>Paste a config, a settings file or a token and read the result. The page cannot make network requests.</p><code class="way-cmd">agentgovern.org/check</code><a class="more" href="check/">Open the check {{icon:arrow}}</a></div>
       <div class="way-card">{{icon:terminal}}<h3>In your terminal</h3><p>Scan a project or your home folder, print the exact fix, and list the tools each server offers.</p><code class="way-cmd">npx agentgovern .</code><a class="more" href="use/#terminal">Read the CLI guide {{icon:arrow}}</a></div>
-      <div class="way-card">{{icon:eye}}<h3>In your AI assistant</h3><p>Ask Copilot Chat, Claude or Cursor to check your setup. Your assistant calls the checks and reads the short answer.</p><code class="way-cmd">npx agentgovern mcp</code><a class="more" href="use/#ai">Add it to your assistant {{icon:arrow}}</a></div>
-      <div class="way-card">{{icon:layers}}<h3>In your pipeline</h3><p>Fail a pull request on a high finding. Works with GitHub Actions, GitLab, Jenkins, Azure Pipelines and CircleCI.</p><code class="way-cmd">npx agentgovern . --fail-on high</code><a class="more" href="use/#ci-agents">Set up CI {{icon:arrow}}</a></div>
+      <div class="way-card">{{icon:eye}}<h3>In your AI assistant</h3><p>Ask Copilot Chat, Claude or Cursor to check your setup. Your assistant calls the checks and reads the short answer.</p><code class="way-cmd">npx agentgovern mcp</code><a class="more" href="connect/#assistants">Connect your assistant {{icon:arrow}}</a></div>
+      <div class="way-card">{{icon:layers}}<h3>In your pipeline</h3><p>Fail a pull request on a high finding. Works with GitHub Actions, GitLab, Jenkins, Azure Pipelines and CircleCI.</p><code class="way-cmd">npx agentgovern . --fail-on high</code><a class="more" href="connect/#ci">Set up CI {{icon:arrow}}</a></div>
     </div>
     <div class="covers" aria-label="What it checks">
       <b>What it checks</b>
@@ -192,15 +192,18 @@
 <section class="section alt" id="assistant">
   <div class="wrap split">
     <div>
-      <p class="kicker">In your AI assistant</p>
-      <h2>Ask your assistant to check its own setup.</h2>
-      <p class="muted">Add one server to VS Code (Copilot), Claude Code, Claude Desktop or Cursor. Then ask in chat. The tool never calls a model and holds no key; your assistant runs the check and reads a short answer.</p>
-      <ul class="points">
-        <li>{{icon:check}}<span><strong>Four read-only tools</strong><code>check_config</code>, <code>review_instructions</code>, <code>explain_rule</code> and <code>redact_config</code>. It never edits a file.</span></li>
-        <li>{{icon:key}}<span><strong>No token tool, on purpose</strong>Pasting a token into a chat sends it to the model provider, so tokens are checked in the page or the terminal.</span></li>
-        <li>{{icon:code}}<span><strong>Short answers</strong>About 300 tokens for a two-server config, so it costs little in your assistant.</span></li>
+      <p class="kicker">Plug and play with your LLM client</p>
+      <h2>Your assistant can audit itself.</h2>
+      <p class="muted">Add one line to Copilot, Claude or Cursor, then just ask. The assistant runs the check, reads you the worst problems first, and offers to fix them. No key to paste, no account, and no model call from the tool.</p>
+      <ul class="assistant-clients" aria-label="Works with">
+        <li>VS Code Copilot</li><li>Claude Code</li><li>Claude Desktop</li><li>Cursor</li><li>Codex CLI</li><li>Gemini CLI</li><li class="more">any MCP client</li>
       </ul>
-      <p class="mt"><a class="btn" href="use/#ai">Add it to your assistant {{icon:arrow}}</a></p>
+      <ul class="points">
+        <li>{{icon:check}}<span><strong>One line to add</strong>Run <code>npx -y agentgovern mcp</code> as an MCP server. Copy-paste snippets for each client.</span></li>
+        <li>{{icon:eye}}<span><strong>Read-only by design</strong>Four tools: check a config, review a skill before you follow it, explain a rule, redact a config. It never edits a file.</span></li>
+        <li>{{icon:key}}<span><strong>Tokens stay out of chat</strong>There is deliberately no token tool, because pasting one into a chat sends it to the model provider.</span></li>
+      </ul>
+      <p class="mt"><a class="btn primary" href="connect/#assistants">Connect your assistant {{icon:arrow}}</a> <a class="btn ghost" href="connect/#prompts">See prompts to try</a></p>
     </div>
     <div class="term" role="img" aria-label="A VS Code mcp.json entry for agentgovern, then a chat asking it to check the setup">
       <div class="term-bar"><i></i><i></i><i></i><span>.vscode/mcp.json, then Copilot Chat (illustrative)</span></div>
@@ -208,7 +211,7 @@
 { "servers": { "agentgovern": {
     "type": "stdio",
     "command": "npx",
-    "args": ["-y", "agentgovern@0.9.8", "mcp"] } } }
+    "args": ["-y", "agentgovern@0.9.9", "mcp"] } } }
 
 <span class="p">You</span>      Check my MCP setup with agentgovern.
 <span class="p">Copilot</span>  <span class="c">calls check_config, then summarises:</span>
@@ -244,7 +247,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: akshay1410/agentgovern@v0.9.8
+      - uses: akshay1410/agentgovern@v0.9.9
         with:
           fail-on: high
           upload-sarif: true
@@ -267,6 +270,18 @@ jobs:
       <div class="card"><h3>Packages your servers launch</h3><p class="muted"><code>apc packages</code> looks up the npm and Python packages in public records for known vulnerabilities and malware reports. It sends names and versions only, after asking.</p><a class="more" href="use/#reference">Read the CLI guide {{icon:arrow}}</a></div>
       <div class="card"><h3>An optional second reader</h3><p class="muted"><code>--judge</code> asks a model you choose, by default one on your machine, to point at lines that look like steering. It only adds findings, and a clean answer is not proof.</p><a class="more" href="use/#reference">Read the CLI guide {{icon:arrow}}</a></div>
     </div>
+  </div>
+</section>
+
+<section class="section survey-band" id="survey">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">What we found in the wild</p>
+      <h2>One in three public MCP configs runs code nobody pinned.</h2>
+      <p>We ran the same checks over MCP configs that people committed to public repositories. These are the first numbers; the sample is small and rough, and the page says how it was gathered.</p>
+    </div>
+    {{survey-stats}}
+    <div class="band-actions"><a class="btn primary" href="learn/#survey">See every rule in the chart {{icon:arrow}}</a><a class="btn ghost" href="check/">Check your own</a></div>
   </div>
 </section>
 

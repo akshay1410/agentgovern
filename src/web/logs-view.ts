@@ -1,4 +1,5 @@
 import { inspectLogs } from '../core/logs';
+import { h } from './dom';
 import { renderLogs } from './render-logs';
 
 /** A made-up log: some records are complete, most are not, and one carries a credential. */
@@ -51,6 +52,38 @@ export function initLogsView(): { load: (text: string) => void } {
   for (const id of ['logs-sample', 'logs-sample-empty']) {
     document.getElementById(id)?.addEventListener('click', () => load(sampleLogs()));
   }
+  async function readFile(file: File | undefined): Promise<void> {
+    if (!file) return;
+    if (file.size > 20_000_000) {
+      empty.hidden = true;
+      output.hidden = false;
+      output.replaceChildren(
+        h(
+          'section',
+          { class: 'card soft' },
+          h('h2', {}, 'That file is too large for the page'),
+          h('p', { class: 'muted' }, 'Logs over 20 MB are better checked on the command line: apc logs <file>.'),
+        ),
+      );
+      return;
+    }
+    load(await file.text());
+  }
+  const picker = byId<HTMLInputElement>('logs-file');
+  picker.addEventListener('change', () => {
+    void readFile(picker.files?.[0]);
+    picker.value = '';
+  });
+  input.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    input.classList.add('dragging');
+  });
+  input.addEventListener('dragleave', () => input.classList.remove('dragging'));
+  input.addEventListener('drop', (e) => {
+    e.preventDefault();
+    input.classList.remove('dragging');
+    void readFile(e.dataTransfer?.files?.[0]);
+  });
   byId('logs-clear').addEventListener('click', () => {
     load('');
     input.focus();

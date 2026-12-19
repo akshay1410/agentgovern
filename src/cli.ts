@@ -97,6 +97,8 @@ Options
                       needs https:// and your confirmation, or --yes.
   --judge-model <id>  Model to ask (or APC_JUDGE_MODEL). Set a key in APC_JUDGE_API_KEY.
   --judge-timeout <s> Seconds to wait for the model per file (default 60). Raise it for a slow local model.
+                      A model that thinks first (Qwen 3, gpt-oss) answers far faster with
+                      APC_JUDGE_REASONING_EFFORT=none.
   --yes               Approve a --judge request to a host that is not this machine
   --no-color          Turn off colors
   -h, --help          Show this help
@@ -570,11 +572,15 @@ async function runJudge(files: ConfigFile[], scanned: ScanResult, opt: { url: st
   } else if (endpoint.loopback) {
     process.stderr.write(`agentgovern: --judge is sending instruction text to ${endpoint.host}, a model on this machine.\n`);
   }
+  const effortRaw = process.env.APC_JUDGE_REASONING_EFFORT;
+  const effort = (['none', 'minimal', 'low', 'medium', 'high'] as const).find((e) => e === effortRaw);
+  if (effortRaw && !effort) return fail('APC_JUDGE_REASONING_EFFORT must be none, minimal, low, medium or high.');
   const outcome = await judgeFiles(files, scanned.findings, {
     url: opt.url,
     model: opt.model,
     timeoutMs: opt.timeoutMs,
     ...(process.env.APC_JUDGE_API_KEY ? { apiKey: process.env.APC_JUDGE_API_KEY } : {}),
+    ...(effort ? { reasoningEffort: effort } : {}),
     fetch: (url, init) => fetch(url, init),
   });
   for (const e of outcome.errors) process.stderr.write(`agentgovern: model review of ${e.file} failed: ${e.reason}\n`);

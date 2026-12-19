@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'none'; style-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Free, open-source security checker for MCP configs, AGENTS.md and SKILL.md files, Claude Code, Codex and Cursor settings, and agent tokens. See what your AI agents are allowed to do. Check an MCP config, agent settings, a skill or instruction file or an access token against five governance controls, in the browser, the terminal, your AI assistant or CI. Open source, runs on your machine, nothing uploaded unless you opt in.">
@@ -141,6 +141,20 @@
   </div>
 </section>
 
+<section class="section demo" id="demo">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Watch it work</p>
+      <h2>Two minutes, with sound: from install to a finding.</h2>
+      <p>The terminal, the browser, your assistant, an optional local model and CI, in one short walkthrough.</p>
+    </div>
+    <video class="demo-video" controls preload="none" poster="media/agentgovern-demo-poster.jpg" width="1920" height="1080">
+      <source src="media/agentgovern-demo.mp4" type="video/mp4">
+      Your browser cannot play this video. <a href="media/agentgovern-demo.mp4">Download the MP4</a>.
+    </video>
+  </div>
+</section>
+
 <section class="section ways" id="ways">
   <div class="wrap">
     <div class="section-head">
@@ -253,7 +267,7 @@
 { "servers": { "agentgovern": {
     "type": "stdio",
     "command": "npx",
-    "args": ["-y", "agentgovern@0.9.10", "mcp"] } } }
+    "args": ["-y", "agentgovern@0.9.11", "mcp"] } } }
 
 <span class="p">You</span>      Check my MCP setup with agentgovern.
 <span class="p">Copilot</span>  <span class="c">calls check_config, then summarises:</span>
@@ -289,7 +303,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: akshay1410/agentgovern@v0.9.10
+      - uses: akshay1410/agentgovern@v0.9.11
         with:
           fail-on: high
           upload-sarif: true

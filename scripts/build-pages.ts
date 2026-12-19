@@ -346,7 +346,7 @@ function footer(base: string): string {
 }
 
 function csp(): string {
-  return "default-src 'none'; script-src 'self'; connect-src 'none'; style-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'";
+  return "default-src 'none'; script-src 'self'; connect-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; form-action 'none'; base-uri 'none'";
 }
 
 function shell(opts: {

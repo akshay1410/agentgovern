@@ -67,6 +67,11 @@ describe('prepareText', () => {
     expect(req.messages[0]?.content).toMatch(/untrusted data/);
     expect(req.messages[1]?.content).toBe('<file>\n1: hello\n</file>');
   });
+
+  it('sends reasoning_effort only when asked', () => {
+    expect('reasoning_effort' in buildRequest('m', '1: x')).toBe(false);
+    expect(buildRequest('m', '1: x', 'none').reasoning_effort).toBe('none');
+  });
 });
 
 describe('parseVerdict', () => {

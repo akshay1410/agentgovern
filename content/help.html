@@ -43,18 +43,18 @@
 <h2 id="command-line">Problems with the command line tool</h2>
 
 <details class="qa">
-  <summary><code>apc: no MCP config files found</code></summary>
-  <p>The folder has none of the well-known files. Pass the file itself, for example <code>apc path/to/mcp.json</code>, or add <code>--user</code> to check your home-folder configs.</p>
+  <summary><code>agentgovern: no MCP config files found</code></summary>
+  <p>The folder has none of the well-known files. Pass the file itself, for example <code>agentgovern path/to/mcp.json</code>, or add <code>--user</code> to check your home-folder configs.</p>
 </details>
 
 <details class="qa">
-  <summary><code>apc: not found: ...</code></summary>
+  <summary><code>agentgovern: not found: ...</code></summary>
   <p>A path you gave does not exist. The exit code is 2. Check the spelling and the current folder.</p>
 </details>
 
 <details class="qa">
   <summary><code>command not found: apc</code></summary>
-  <p>The tool is not installed globally. Run it with <code>npx agentgovern</code>, or install it once with <code>npm install -g agentgovern</code> to get the <code>apc</code> command.</p>
+  <p>The tool is not installed globally. Run it with <code>npx agentgovern</code>, or install it once with <code>npm install -g agentgovern</code> to get the <code>agentgovern</code> command (and <code>apc</code>, a shorter name for it).</p>
 </details>
 
 <details class="qa">
@@ -81,7 +81,7 @@
 
 <details class="qa">
   <summary>Does it upload my config?</summary>
-  <p>No. The web page blocks network requests, and the command line makes none unless you run <code>apc probe</code>, <code>apc packages</code> or <code>--judge</code>. Each is opt-in and asks first. <code>probe</code> asks before it starts or contacts each server in your config. <code>packages</code> sends only package names and versions to the public registries and OSV. <code>--judge</code> sends the text of skill and instruction files, with credential lines removed, to a model you choose. None of them sends your config. You can check the source.</p>
+  <p>No. The web page blocks network requests, and the command line makes none unless you run <code>agentgovern probe</code>, <code>agentgovern packages</code> or <code>--judge</code>. Each is opt-in and asks first. <code>probe</code> asks before it starts or contacts each server in your config. <code>packages</code> sends only package names and versions to the public registries and OSV. <code>--judge</code> sends the text of skill and instruction files, with credential lines removed, to a model you choose. None of them sends your config. You can check the source.</p>
 </details>
 
 <details class="qa">
@@ -112,14 +112,14 @@
     <h3 id="lane-built"><span class="chip built"><span class="dotc"></span>Available</span></h3>
     <ul>
       <li><b>Config check</b><span>{{rules}} rules over MCP and agent config files, grouped under five controls. Web page and command line.</span></li>
-      <li id="token"><b>Token check</b><span>Reads the claims of a JWT: who it represents, who is acting, which server, which scopes, how long it lives. {{token}} checks. Web tab and <code>apc token</code>. Signature not verified.</span></li>
+      <li id="token"><b>Token check</b><span>Reads the claims of a JWT: who it represents, who is acting, which server, which scopes, how long it lives. {{token}} checks. Web tab and <code>agentgovern token</code>. Signature not verified.</span></li>
       <li><b>Team settings</b><span><code>.apc.json</code> to ignore rules, change severity, or suppress one finding with a reason and an expiry date.</span></li>
       <li><b>SARIF and a GitHub Action</b><span>Findings in code scanning, a summary on the job, and a build that fails at the level you set.</span></li>
       <li><b>OWASP MCP Top 10 mapping</b><span>Findings carry the matching risk ids, in the page, the command line and SARIF.</span></li>
-      <li><b>Redacted copy</b><span><code>apc redact</code> and a button on the web page replace credentials so a config can go into an issue. Review it before you share it.</span></li>
-      <li><b>Grouped report</b><span>A rule that fires in several places is shown once, with <code>file:line</code> for each place, a summary line first, and <code>--output</code> to write a file. <code>apc ignore</code> adds a reasoned suppression.</span></li>
+      <li><b>Redacted copy</b><span><code>agentgovern redact</code> and a button on the web page replace credentials so a config can go into an issue. Review it before you share it.</span></li>
+      <li><b>Grouped report</b><span>A rule that fires in several places is shown once, with <code>file:line</code> for each place, a summary line first, and <code>--output</code> to write a file. <code>agentgovern ignore</code> adds a reasoned suppression.</span></li>
       <li><b>Connect page</b><span>Copy-paste setup for Copilot, Claude Code, Claude Desktop, Cursor, Codex CLI and Gemini CLI, and for CI and pre-commit. See <a href="../connect/">Connect</a>.</span></li>
-      <li id="logs"><b>Log check</b><span>Reads JSON lines from an agent or gateway and reports how many records say who, which agent, which tool, with what arguments, what was decided, what came back, and when. Lists the gaps and flags credentials in the log without printing them. <code>apc logs</code>, and the Log tab on the check page. It checks that the evidence exists, not that it is true.</span></li>
+      <li id="logs"><b>Log check</b><span>Reads JSON lines from an agent or gateway and reports how many records say who, which agent, which tool, with what arguments, what was decided, what came back, and when. Lists the gaps and flags credentials in the log without printing them. <code>agentgovern logs</code>, and the Log tab on the check page. It checks that the evidence exists, not that it is true.</span></li>
       <li><b>On npm</b><span><code>npx agentgovern</code> runs the command line, and <code>npx agentgovern serve</code> opens the web page on your machine. No clone, no build.</span></li>
     </ul>
   </section>
@@ -127,7 +127,7 @@
   <section class="lane" aria-labelledby="lane-next">
     <h3 id="lane-next"><span class="chip next"><span class="dotc"></span>Next</span></h3>
     <ul>
-      <li id="remote"><b>Server metadata check</b><span><code>apc remote &lt;url&gt;</code> reads the protected-resource metadata and the 401 challenge of a remote server and compares them with the config. Network only when you run it. Command line only.</span></li>
+      <li id="remote"><b>Server metadata check</b><span><code>agentgovern remote &lt;url&gt;</code> reads the protected-resource metadata and the 401 challenge of a remote server and compares them with the config. Network only when you run it. Command line only.</span></li>
     </ul>
   </section>
 

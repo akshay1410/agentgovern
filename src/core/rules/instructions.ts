@@ -310,7 +310,7 @@ export const instructionEncodedPayload: Rule = {
 // ---------------------------------------------------------------- flagged by a model you chose
 
 /**
- * Findings for this rule come from `apc --judge`, which asks a model you chose to read the file. Nothing in the
+ * Findings for this rule come from `agentgovern --judge`, which asks a model you chose to read the file. Nothing in the
  * default scan produces them, so the check is empty. A model can only add a finding here: it never removes or lowers
  * one the fixed rules made.
  */
@@ -319,7 +319,7 @@ export const instructionModelReview: Rule = {
   control: 'approval',
   severity: 'low',
   title: 'A model review flagged a line in an instruction file',
-  covers: 'Lines in skills and instruction files that a model you chose (apc --judge) read as an attempt to steer the agent, which fixed wording rules cannot judge',
+  covers: 'Lines in skills and instruction files that a model you chose (agentgovern --judge) read as an attempt to steer the agent, which fixed wording rules cannot judge',
   severityNote: 'Medium when the model names an override, a hidden action, a skipped approval, data sent out or code run from outside; Low otherwise. Never High: a model can be wrong, or be steered by the file',
   owasp: ['MCP06'],
   rationale:

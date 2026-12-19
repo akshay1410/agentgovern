@@ -5,7 +5,7 @@ import type { ConfigFile, Finding } from './core/types';
 import { clean, type FetchLike } from './packages';
 
 /**
- * `apc --judge` asks a model you choose to read skill and instruction files and point at lines that look like
+ * `agentgovern --judge` asks a model you choose to read skill and instruction files and point at lines that look like
  * steering. It is off by default and the only thing in the tool that talks to a model.
  *
  * - It adds findings (APC-AP-008) and never removes or lowers one the fixed rules made.

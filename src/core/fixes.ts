@@ -4,7 +4,7 @@ import { SEVERITY_RANK } from './engine';
 import type { ConfigFile, Finding, ScanResult, ServerEntry, Severity } from './types';
 
 /**
- * One suggested change. Nothing here edits a file: `apc fix` only prints these.
+ * One suggested change. Nothing here edits a file: `agentgovern fix` only prints these.
  * `before` and `after` are present when the change is mechanical. When they are
  * missing, `change` says what to do and `decision` is true because it needs a person to choose.
  */
@@ -236,7 +236,7 @@ export function formatFixes(fixes: Fix[], color: boolean): string {
     out.push(`  ${f.change}`);
     if (f.before !== undefined) out.push(paint(color, 'red', `  - ${f.before}`));
     if (f.after !== undefined) out.push(paint(color, 'cyan', `  + ${f.after}`));
-    if (f.decision && f.before === undefined) out.push(paint(color, 'dim', `  Needs your decision. Run "apc explain ${f.ruleId}" for the reasoning.`));
+    if (f.decision && f.before === undefined) out.push(paint(color, 'dim', `  Needs your decision. Run "agentgovern explain ${f.ruleId}" for the reasoning.`));
     out.push('');
   }
   const mechanical = fixes.filter((f) => f.before !== undefined && !f.decision).length;
@@ -244,7 +244,7 @@ export function formatFixes(fixes: Fix[], color: boolean): string {
     paint(
       color,
       'dim',
-      `${fixes.length} suggested change${fixes.length === 1 ? '' : 's'}, ${mechanical} ready to apply as shown. Nothing was changed: edit the files yourself, then run apc again.`,
+      `${fixes.length} suggested change${fixes.length === 1 ? '' : 's'}, ${mechanical} ready to apply as shown. Nothing was changed: edit the files yourself, then run agentgovern again.`,
     ),
   );
   return out.join('\n');

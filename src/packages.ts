@@ -2,7 +2,7 @@ import { packageSpec } from './core/rules/containment';
 import type { ServerEntry, Severity } from './core/types';
 
 /**
- * `apc packages` looks up the npm and Python packages that MCP servers launch with, in public records:
+ * `agentgovern packages` looks up the npm and Python packages that MCP servers launch with, in public records:
  * known vulnerabilities (OSV, which also carries reports of malicious packages) and a few facts from the registry
  * (install scripts, deprecation, yanked releases, no source link).
  *

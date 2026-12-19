@@ -44,8 +44,8 @@
   <div class="doc-layout">
   <main id="content" class="doc">
 <div class="plug-grid">
-  <div class="plug-card"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><path d="M12 14.8a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6z"/></svg><h3>In your AI assistant</h3><p>Ask Copilot, Claude or Cursor to check its own setup. It calls the tool and reads you a short answer.</p><code class="way-cmd">npx -y agentgovern@0.9.9 mcp</code><a class="more" href="#assistants">Pick your assistant <svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="M13.5 6.5L19 12l-5.5 5.5"/></svg></a></div>
-  <div class="plug-card"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><h3>In your pipeline</h3><p>Fail a pull request on a high finding, and show the result in code scanning or the merge request.</p><code class="way-cmd">uses: akshay1410/agentgovern@v0.9.9</code><a class="more" href="#ci">Add it to CI <svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="M13.5 6.5L19 12l-5.5 5.5"/></svg></a></div>
+  <div class="plug-card"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><path d="M12 14.8a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6z"/></svg><h3>In your AI assistant</h3><p>Ask Copilot, Claude or Cursor to check its own setup. It calls the tool and reads you a short answer.</p><code class="way-cmd">npx -y agentgovern@0.9.10 mcp</code><a class="more" href="#assistants">Pick your assistant <svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="M13.5 6.5L19 12l-5.5 5.5"/></svg></a></div>
+  <div class="plug-card"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><h3>In your pipeline</h3><p>Fail a pull request on a high finding, and show the result in code scanning or the merge request.</p><code class="way-cmd">uses: akshay1410/agentgovern@v0.9.10</code><a class="more" href="#ci">Add it to CI <svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="M13.5 6.5L19 12l-5.5 5.5"/></svg></a></div>
   <div class="plug-card"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3.5 5h17v14h-17z"/><path d="M7 10l3 2.5L7 15"/><path d="M12.5 15h4.5"/></svg><h3>On your machine</h3><p>Scan a project or your home folder, get the exact fix, and keep a commit from adding a risky config.</p><code class="way-cmd">npx agentgovern .</code><a class="more" href="#local">Run it locally <svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="M13.5 6.5L19 12l-5.5 5.5"/></svg></a></div>
 </div>
 
@@ -63,13 +63,13 @@
     <span class="tk-key">"agentgovern"</span>: {
       <span class="tk-key">"type"</span>: <span class="tk-str">"stdio"</span>,
       <span class="tk-key">"command"</span>: <span class="tk-str">"npx"</span>,
-      <span class="tk-key">"args"</span>: [<span class="tk-str">"-y"</span>, <span class="tk-str">"agentgovern@0.9.9"</span>, <span class="tk-str">"mcp"</span>]
+      <span class="tk-key">"args"</span>: [<span class="tk-str">"-y"</span>, <span class="tk-str">"agentgovern@0.9.10"</span>, <span class="tk-str">"mcp"</span>]
     }
   }
 }</code></pre></div>
   </div>
   <div data-label="Claude Code">
-<div class="codeblock" data-lang="bash"><div class="codeblock-bar"><span class="codeblock-label"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3.5 5h17v14h-17z"/><path d="M7 10l3 2.5L7 15"/><path d="M12.5 15h4.5"/></svg>Terminal</span><button class="copy" type="button" data-copy aria-label="Copy this code"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 8.5h11v11h-11z"/><path d="M5 15.5V4.5h11"/></svg><span class="copy-label">Copy</span></button></div><pre><code><span class="tk-cmd">claude</span> mcp add agentgovern -- npx <span class="tk-flag">-y</span> agentgovern@0.9.9 mcp</code></pre></div>
+<div class="codeblock" data-lang="bash"><div class="codeblock-bar"><span class="codeblock-label"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3.5 5h17v14h-17z"/><path d="M7 10l3 2.5L7 15"/><path d="M12.5 15h4.5"/></svg>Terminal</span><button class="copy" type="button" data-copy aria-label="Copy this code"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 8.5h11v11h-11z"/><path d="M5 15.5V4.5h11"/></svg><span class="copy-label">Copy</span></button></div><pre><code><span class="tk-cmd">claude</span> mcp add agentgovern -- npx <span class="tk-flag">-y</span> agentgovern@0.9.10 mcp</code></pre></div>
 <p>Start a session in your project and ask the question below.</p>
   </div>
   <div data-label="Claude Desktop">
@@ -78,7 +78,7 @@
   <span class="tk-key">"mcpServers"</span>: {
     <span class="tk-key">"agentgovern"</span>: {
       <span class="tk-key">"command"</span>: <span class="tk-str">"npx"</span>,
-      <span class="tk-key">"args"</span>: [<span class="tk-str">"-y"</span>, <span class="tk-str">"agentgovern@0.9.9"</span>, <span class="tk-str">"mcp"</span>]
+      <span class="tk-key">"args"</span>: [<span class="tk-str">"-y"</span>, <span class="tk-str">"agentgovern@0.9.10"</span>, <span class="tk-str">"mcp"</span>]
     }
   }
 }</code></pre></div>
@@ -89,7 +89,7 @@
   <span class="tk-key">"mcpServers"</span>: {
     <span class="tk-key">"agentgovern"</span>: {
       <span class="tk-key">"command"</span>: <span class="tk-str">"npx"</span>,
-      <span class="tk-key">"args"</span>: [<span class="tk-str">"-y"</span>, <span class="tk-str">"agentgovern@0.9.9"</span>, <span class="tk-str">"mcp"</span>]
+      <span class="tk-key">"args"</span>: [<span class="tk-str">"-y"</span>, <span class="tk-str">"agentgovern@0.9.10"</span>, <span class="tk-str">"mcp"</span>]
     }
   }
 }</code></pre></div>
@@ -98,7 +98,7 @@
 <p>Add this to <code>~/.codex/config.toml</code>.</p>
 <div class="codeblock" data-lang="text"><div class="codeblock-bar"><span class="codeblock-label">~/.codex/config.toml</span><button class="copy" type="button" data-copy aria-label="Copy this code"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 8.5h11v11h-11z"/><path d="M5 15.5V4.5h11"/></svg><span class="copy-label">Copy</span></button></div><pre><code>[mcp_servers.agentgovern]
 command = "npx"
-args = ["-y", "agentgovern@0.9.9", "mcp"]</code></pre></div>
+args = ["-y", "agentgovern@0.9.10", "mcp"]</code></pre></div>
   </div>
   <div data-label="Gemini CLI">
 <p>Add this under <code>mcpServers</code> in <code>~/.gemini/settings.json</code>.</p>
@@ -106,13 +106,13 @@ args = ["-y", "agentgovern@0.9.9", "mcp"]</code></pre></div>
   <span class="tk-key">"mcpServers"</span>: {
     <span class="tk-key">"agentgovern"</span>: {
       <span class="tk-key">"command"</span>: <span class="tk-str">"npx"</span>,
-      <span class="tk-key">"args"</span>: [<span class="tk-str">"-y"</span>, <span class="tk-str">"agentgovern@0.9.9"</span>, <span class="tk-str">"mcp"</span>]
+      <span class="tk-key">"args"</span>: [<span class="tk-str">"-y"</span>, <span class="tk-str">"agentgovern@0.9.10"</span>, <span class="tk-str">"mcp"</span>]
     }
   }
 }</code></pre></div>
   </div>
 </div>
-<p>Any other client that can start an MCP server over standard input and output works the same way: the command is <code>npx -y agentgovern@0.9.9 mcp</code>. Some clients start the server outside your project, so name the folder in your question.</p>
+<p>Any other client that can start an MCP server over standard input and output works the same way: the command is <code>npx -y agentgovern@0.9.10 mcp</code>. Some clients start the server outside your project, so name the folder in your question.</p>
 
 <h3>What your assistant can call</h3>
 <table class="plain">
@@ -148,7 +148,7 @@ args = ["-y", "agentgovern@0.9.9", "mcp"]</code></pre></div>
     <span class="tk-key">runs-on</span>: <span class="tk-str">ubuntu-latest</span>
     <span class="tk-key">steps</span>:
       - <span class="tk-key">uses</span>: <span class="tk-str">actions/checkout@v4</span>
-      - <span class="tk-key">uses</span>: <span class="tk-str">akshay1410/agentgovern@v0.9.9</span>
+      - <span class="tk-key">uses</span>: <span class="tk-str">akshay1410/agentgovern@v0.9.10</span>
         <span class="tk-key">with</span>:
           <span class="tk-key">fail-on</span>: <span class="tk-str">high</span>
           <span class="tk-key">upload-sarif</span>: <span class="tk-str">true</span></code></pre></div>
@@ -157,8 +157,8 @@ args = ["-y", "agentgovern@0.9.9", "mcp"]</code></pre></div>
 <div class="codeblock" data-lang="yaml"><div class="codeblock-bar"><span class="codeblock-label"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 4C6.5 4 6 5 6 6.5v2C6 10 5 11.5 3.5 12 5 12.5 6 14 6 15.5v2C6 19 6.5 20 8.5 20"/><path d="M15.5 4c2 0 2.5 1 2.5 2.5v2c0 1.5 1 3 2.5 3.5-1.5.5-2.5 2-2.5 3.5v2c0 1.5-.5 2.5-2.5 2.5"/></svg>.gitlab-ci.yml</span><button class="copy" type="button" data-copy aria-label="Copy this code"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 8.5h11v11h-11z"/><path d="M5 15.5V4.5h11"/></svg><span class="copy-label">Copy</span></button></div><pre><code><span class="tk-key">agent-config-check</span>:
   <span class="tk-key">image</span>: <span class="tk-str">node:22-alpine</span>
   <span class="tk-key">script</span>:
-    - npx --yes agentgovern@0.9.9 . --format gitlab &gt; gl-code-quality-report.json || true
-    - npx --yes agentgovern@0.9.9 . --fail-on high
+    - npx --yes agentgovern@0.9.10 . --format gitlab &gt; gl-code-quality-report.json || true
+    - npx --yes agentgovern@0.9.10 . --fail-on high
   <span class="tk-key">artifacts</span>:
     <span class="tk-key">when</span>: <span class="tk-str">always</span>
     <span class="tk-key">reports</span>:
@@ -166,19 +166,19 @@ args = ["-y", "agentgovern@0.9.9", "mcp"]</code></pre></div>
   </div>
   <div data-label="Any other pipeline">
 <div class="codeblock" data-lang="bash"><div class="codeblock-bar"><span class="codeblock-label"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3.5 5h17v14h-17z"/><path d="M7 10l3 2.5L7 15"/><path d="M12.5 15h4.5"/></svg>Terminal</span><button class="copy" type="button" data-copy aria-label="Copy this code"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 8.5h11v11h-11z"/><path d="M5 15.5V4.5h11"/></svg><span class="copy-label">Copy</span></button></div><pre><code><span class="tk-comment"># fail the build on a high-severity finding</span>
-<span class="tk-cmd">npx</span> agentgovern@0.9.9 . <span class="tk-flag">--fail-on</span> high
+<span class="tk-cmd">npx</span> agentgovern@0.9.10 . <span class="tk-flag">--fail-on</span> high
 
 <span class="tk-comment"># a Markdown report to paste into a pull request</span>
-<span class="tk-cmd">npx</span> agentgovern@0.9.9 . <span class="tk-flag">--format</span> markdown
+<span class="tk-cmd">npx</span> agentgovern@0.9.10 . <span class="tk-flag">--format</span> markdown
 
 <span class="tk-comment"># JUnit for Jenkins, Azure Pipelines, CodeBuild and CircleCI</span>
-<span class="tk-cmd">npx</span> agentgovern@0.9.9 . <span class="tk-flag">--format</span> junit <span class="tk-op">&gt;</span> agentgovern-junit.xml</code></pre></div>
+<span class="tk-cmd">npx</span> agentgovern@0.9.10 . <span class="tk-flag">--format</span> junit <span class="tk-op">&gt;</span> agentgovern-junit.xml</code></pre></div>
   </div>
   <div data-label="pre-commit">
 <p>Checks only the agent config, skill and instruction files in the commit. Needs Node 20 or later.</p>
 <div class="codeblock" data-lang="yaml"><div class="codeblock-bar"><span class="codeblock-label"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 4C6.5 4 6 5 6 6.5v2C6 10 5 11.5 3.5 12 5 12.5 6 14 6 15.5v2C6 19 6.5 20 8.5 20"/><path d="M15.5 4c2 0 2.5 1 2.5 2.5v2c0 1.5 1 3 2.5 3.5-1.5.5-2.5 2-2.5 3.5v2c0 1.5-.5 2.5-2.5 2.5"/></svg>.pre-commit-config.yaml</span><button class="copy" type="button" data-copy aria-label="Copy this code"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 8.5h11v11h-11z"/><path d="M5 15.5V4.5h11"/></svg><span class="copy-label">Copy</span></button></div><pre><code><span class="tk-key">repos</span>:
   - <span class="tk-key">repo</span>: <span class="tk-str">https://github.com/akshay1410/agentgovern</span>
-    <span class="tk-key">rev</span>: <span class="tk-str">v0.9.9</span>
+    <span class="tk-key">rev</span>: <span class="tk-str">v0.9.10</span>
     <span class="tk-key">hooks</span>:
       - <span class="tk-key">id</span>: <span class="tk-str">agentgovern</span></code></pre></div>
   </div>
@@ -192,7 +192,7 @@ args = ["-y", "agentgovern@0.9.9", "mcp"]</code></pre></div>
   <li><strong>Open the page</strong><span>The web check, served from your own machine.</span><code>npx agentgovern serve</code></li>
   <li><strong>Check a log</strong><span>How much a log can prove about what an agent did.</span><code>npx agentgovern logs agent.jsonl</code></li>
 </ol>
-<p><code>apc</code> is the short name for the same command once it is installed. Nothing is sent anywhere unless you opt in to a lookup (<code>probe</code>, <code>packages</code> or <code>--judge</code>).</p>
+<p>Everything here runs with <code>npx</code> and nothing installed. If you prefer, run <code>npm install -g agentgovern</code> once and type <code>agentgovern</code> instead (<code>apc</code> is a shorter name for it). Nothing is sent anywhere unless you opt in to a lookup (<code>probe</code>, <code>packages</code> or <code>--judge</code>).</p>
 
 <p class="mt"><a class="btn primary" href="../check/"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 4C6.5 4 6 5 6 6.5v2C6 10 5 11.5 3.5 12 5 12.5 6 14 6 15.5v2C6 19 6.5 20 8.5 20"/><path d="M15.5 4c2 0 2.5 1 2.5 2.5v2c0 1.5 1 3 2.5 3.5-1.5.5-2.5 2-2.5 3.5v2c0 1.5-.5 2.5-2.5 2.5"/></svg> Try it in the browser first</a> <a class="btn" href="../use/">Full command line guide <svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="M13.5 6.5L19 12l-5.5 5.5"/></svg></a></p>
 

@@ -13,7 +13,7 @@
         <a class="btn outline lg" href="check/#token">{{icon:idcard}} Check a token</a>
         <a class="btn ghost lg" href="learn/">How it works</a>
       </div>
-      <p class="hero-note">Run it now: <code>npx agentgovern .</code> (<code>apc</code> is the short command). Or try it without your own data: <a href="check/#example">load the sample config</a>. See <a href="#ways">the four ways to use it</a>.</p>
+      <p class="hero-note">Run it now: <code>npx agentgovern .</code> with nothing to install. Or try it without your own data: <a href="check/#example">load the sample config</a>. See <a href="#ways">the four ways to use it</a>.</p>
     </div>
     <div class="hero-preview">
     <div class="window hero-window" role="img" aria-label="Preview of a result: 10 findings, 5 high, 4 medium and 1 low, with the five controls and two findings">
@@ -151,8 +151,8 @@
       <ul class="points">
         <li>{{icon:terminal}}<span><strong>Scripts and exit codes</strong>Use <code>--fail-on high</code> to stop on a high finding.</span></li>
         <li>{{icon:code}}<span><strong>Text, JSON or Markdown</strong>Paste a report into a pull request or a ticket.</span></li>
-        <li>{{icon:check}}<span><strong>The exact change, not just the problem</strong><code>apc fix</code> prints before and after lines. It never edits a file.</span></li>
-        <li>{{icon:eye}}<span><strong>See what a server offers</strong><code>apc probe</code> lists its tools and how many tokens they cost. Opt-in: it asks before each server.</span></li>
+        <li>{{icon:check}}<span><strong>The exact change, not just the problem</strong><code>agentgovern fix</code> prints before and after lines. It never edits a file.</span></li>
+        <li>{{icon:eye}}<span><strong>See what a server offers</strong><code>agentgovern probe</code> lists its tools and how many tokens they cost. Opt-in: it asks before each server.</span></li>
         <li>{{icon:key}}<span><strong>Tokens stay private</strong>Piped in, read locally, never printed.</span></li>
       </ul>
       <p class="mt"><a class="btn" href="use/#reference">Read the CLI guide {{icon:arrow}}</a></p>
@@ -211,7 +211,7 @@
 { "servers": { "agentgovern": {
     "type": "stdio",
     "command": "npx",
-    "args": ["-y", "agentgovern@0.9.9", "mcp"] } } }
+    "args": ["-y", "agentgovern@0.9.10", "mcp"] } } }
 
 <span class="p">You</span>      Check my MCP setup with agentgovern.
 <span class="p">Copilot</span>  <span class="c">calls check_config, then summarises:</span>
@@ -232,7 +232,7 @@
       <ul class="points">
         <li>{{icon:terminal}}<span><strong>A GitHub Action</strong>Writes a job summary, uploads SARIF to code scanning, and fails at the level you choose.</span></li>
         <li>{{icon:layers}}<span><strong>GitLab, Jenkins, Azure Pipelines, CircleCI</strong>JUnit XML for each, and GitLab Code Quality for merge requests.</span></li>
-        <li>{{icon:approve}}<span><strong>Notice changes</strong><code>apc lock</code> and <code>apc verify</code> fail the build when a server's launch command or a permission list changes.</span></li>
+        <li>{{icon:approve}}<span><strong>Notice changes</strong><code>agentgovern lock</code> and <code>agentgovern verify</code> fail the build when a server's launch command or a permission list changes.</span></li>
       </ul>
       <p class="mt"><a class="btn" href="use/#ci-agents">Set up CI {{icon:arrow}}</a></p>
     </div>
@@ -247,7 +247,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: akshay1410/agentgovern@v0.9.9
+      - uses: akshay1410/agentgovern@v0.9.10
         with:
           fail-on: high
           upload-sarif: true
@@ -267,7 +267,7 @@ jobs:
     </div>
     <div class="cards">
       <div class="card"><h3>Skill and instruction files</h3><p class="muted">Reads <code>AGENTS.md</code>, <code>SKILL.md</code>, <code>CLAUDE.md</code> and rules files for hidden text, "ignore your instructions" lines, skipped approvals and data sent out, in several languages. Measured on labelled files in the repository, with the caveats written down.</p><a class="more" href="https://github.com/akshay1410/agentgovern#how-accurate-is-it" rel="noopener noreferrer">How accurate it is {{icon:external}}</a></div>
-      <div class="card"><h3>Packages your servers launch</h3><p class="muted"><code>apc packages</code> looks up the npm and Python packages in public records for known vulnerabilities and malware reports. It sends names and versions only, after asking.</p><a class="more" href="use/#reference">Read the CLI guide {{icon:arrow}}</a></div>
+      <div class="card"><h3>Packages your servers launch</h3><p class="muted"><code>agentgovern packages</code> looks up the npm and Python packages in public records for known vulnerabilities and malware reports. It sends names and versions only, after asking.</p><a class="more" href="use/#reference">Read the CLI guide {{icon:arrow}}</a></div>
       <div class="card"><h3>An optional second reader</h3><p class="muted"><code>--judge</code> asks a model you choose, by default one on your machine, to point at lines that look like steering. It only adds findings, and a clean answer is not proof.</p><a class="more" href="use/#reference">Read the CLI guide {{icon:arrow}}</a></div>
     </div>
   </div>
@@ -393,9 +393,9 @@ jobs:
       <h2>Quick answers.</h2>
     </div>
     <div class="faq">
-      <details><summary>Does my config or token leave my device?</summary><p>No. The check page carries a content policy that blocks every network connection, and the command line makes no network calls, apart from <code>apc probe</code>, <code>apc packages</code> and <code>--judge</code>, which you must ask for and which ask first. They send, in turn, a request to a server you configured, package names and versions, and instruction text with credentials removed. There is no server to send anything to.</p></details>
+      <details><summary>Does my config or token leave my device?</summary><p>No. The check page carries a content policy that blocks every network connection, and the command line makes no network calls, apart from <code>agentgovern probe</code>, <code>agentgovern packages</code> and <code>--judge</code>, which you must ask for and which ask first. They send, in turn, a request to a server you configured, package names and versions, and instruction text with credentials removed. There is no server to send anything to.</p></details>
       <details><summary>Does a clean result mean my setup is safe?</summary><p>No. The tool gives indicators from the file you give it. It cannot see what runs, who is logged in, or what is in your logs. Read the Evidence control as "not assessable here".</p></details>
-      <details><summary>What is "apc"?</summary><p>The short command for the same tool. <code>npx agentgovern</code> and <code>apc</code> do the same thing once it is installed with <code>npm install -g agentgovern</code>.</p></details>
+      <details><summary>Do I have to install anything? What is "apc"?</summary><p>No. <code>npx agentgovern</code> downloads and runs it in one step; put <code>npx</code> in front of any command you see on this site. If you will use it often, run <code>npm install -g agentgovern</code> once, then type <code>agentgovern</code> without <code>npx</code>. <code>apc</code> is a shorter name for the same program that comes with the install. You never need it.</p></details>
       <details><summary>Which config files does it read?</summary><p>MCP servers under <code>mcpServers</code> (Claude, Cursor, Windsurf, Gemini CLI), <code>servers</code> (VS Code), <code>mcp.servers</code>, and per-project entries in <code>~/.claude.json</code>. Also Codex (<code>.codex/config.toml</code>), OpenCode and Zed, the Claude Code permission files and hooks (<code>.claude/settings.json</code>), the chat approval settings in VS Code <code>settings.json</code>, and skill and instruction files such as <code>SKILL.md</code>, <code>AGENTS.md</code> and <code>CLAUDE.md</code>. See <a href="learn/">how it works</a>.</p></details>
       <details><summary>Does the token check verify the signature?</summary><p>No. It reads the claims only, to show who the token is for, who is acting, its audience, scopes and lifetime. It never prints the token, and a decoded token is not proof that it is valid.</p></details>
       <details><summary>Can I run it in CI?</summary><p>Yes. Use <code>--fail-on high</code> to block risky changes, <code>--format sarif</code> for code scanning, or the GitHub Action. See the <a href="use/#reference">CLI guide</a>.</p></details>

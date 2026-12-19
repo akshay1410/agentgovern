@@ -27,40 +27,40 @@ import { judgeEndpoint, judgeFiles, judgeable } from './judge';
 import { checkPackage, describeLookup, formatPackages, HOSTS, packageRef, worstSeverity, type PackageResult } from './packages';
 import { createInterface } from 'node:readline/promises';
 
-const HELP = `AgentGovern ${pkg.version} (short command: apc)
+const HELP = `AgentGovern ${pkg.version} (alias: apc)
 Check MCP and agent config files against five governance controls.
-Everything runs on your machine. Nothing is sent anywhere, except by apc probe
-and apc packages, which you must ask for and which ask first.
+Everything runs on your machine. Nothing is sent anywhere, except by probe and packages, which you must ask for and which ask first.
+Run it with nothing installed: npx agentgovern. Installed globally, drop the npx.
 
 Usage
-  apc [paths...] [options]
-  apc logs [-|file] [options]
-  apc token [-|file] [options]
-  apc rules                 List every rule
-  apc explain <rule-id>     Why a rule exists and how to fix it
-  apc ignore <rule> --reason "why" [--server <name>] [--file <path>] [--until <date>]
-                            Accept a reviewed finding in .apc.json, with a reason
-  apc init [--ci]           Create a starter .apc.json (and a GitHub workflow with --ci)
-  apc redact [-|file]       Print a config with credentials replaced; review before sharing
-  apc serve [--port N] [--no-open]
-                            Open the web check on this machine (127.0.0.1 only)
-  apc fix [paths] [--user] [--format text|json]
-                            Print the exact change for each finding, as before and after lines.
-                            Never edits a file.
-  apc probe [paths] [--user] [--server name] [--yes] [--timeout seconds] [--format text|json]
-                            Opt in: start or contact each MCP server (after you confirm it) and
-                            list its tools and their size in tokens. Never calls a tool or a model.
-  apc packages [paths] [--user] [--yes] [--fail-on high|medium|low|none] [--format text|json]
-                            Opt in: look up the npm and Python packages your MCP servers launch
-                            with in public records (OSV for known vulnerabilities and reported
-                            malicious packages, the registry for install scripts and deprecation).
-                            Sends only package names and versions. Never installs or runs anything.
-  apc lock [paths] [--user]   Save a hash of every server's launch command and every
-                            permission list to apc.lock.json
-  apc verify [paths] [--user] Exit 1 if any of them changed, was added or was removed
-                            since the lock was written (reads files only, runs nothing)
-  apc mcp                   Serve the checks to an AI client (VS Code, Claude, Cursor) over MCP.
-                            Read-only, no network, never calls a model. See the Use with AI page.
+  agentgovern [paths...] [options]
+  agentgovern logs [-|file] [options]
+  agentgovern token [-|file] [options]
+  agentgovern rules                 List every rule
+  agentgovern explain <rule-id>     Why a rule exists and how to fix it
+  agentgovern ignore <rule> --reason "why" [--server <name>] [--file <path>] [--until <date>]
+                                    Accept a reviewed finding in .apc.json, with a reason
+  agentgovern init [--ci]           Create a starter .apc.json (and a GitHub workflow with --ci)
+  agentgovern redact [-|file]       Print a config with credentials replaced; review before sharing
+  agentgovern serve [--port N] [--no-open]
+                                    Open the web check on this machine (127.0.0.1 only)
+  agentgovern fix [paths] [--user] [--format text|json]
+                                    Print the exact change for each finding, as before and after lines.
+                                    Never edits a file.
+  agentgovern probe [paths] [--user] [--server name] [--yes] [--timeout seconds] [--format text|json]
+                                    Opt in: start or contact each MCP server (after you confirm it) and
+                                    list its tools and their size in tokens. Never calls a tool or a model.
+  agentgovern packages [paths] [--user] [--yes] [--fail-on high|medium|low|none] [--format text|json]
+                                    Opt in: look up the npm and Python packages your MCP servers launch
+                                    with in public records (OSV for known vulnerabilities and reported
+                                    malicious packages, the registry for install scripts and deprecation).
+                                    Sends only package names and versions. Never installs or runs anything.
+  agentgovern lock [paths] [--user]   Save a hash of every server's launch command and every
+                                    permission list to apc.lock.json
+  agentgovern verify [paths] [--user] Exit 1 if any of them changed, was added or was removed
+                                    since the lock was written (reads files only, runs nothing)
+  agentgovern mcp                   Serve the checks to an AI client (VS Code, Claude, Cursor) over MCP.
+                                    Read-only, no network, never calls a model. See agentgovern.org/connect.
 
   With no path, checks the current directory for MCP configs (.mcp.json,
   .cursor/mcp.json, .vscode/mcp.json, .gemini/settings.json, .codex/config.toml,
@@ -103,12 +103,12 @@ Options
   -v, --version       Show the version
 
 Token check
-  apc logs <file|->   Check how complete an agent or gateway log is (JSON lines):
+  agentgovern logs <file|->         Check how complete an agent or gateway log is (JSON lines):
                       who, agent, tool, arguments, decision, result, time
-  apc token -         Read a JWT access token from standard input and report who it is
+  agentgovern token - Read a JWT access token from standard input and report who it is
                       for, who is acting, audience, scopes and lifetime. Reads the claims
                       only: no signature check, no network, the token is never printed.
-  apc token <file>    Read the token from a file
+  agentgovern token <file>          Read the token from a file
   Pipe or redirect the token. Do not paste it as an argument, because shell history keeps it.
   Options: --format <text|json>, --fail-on <high|medium|low|none>
 
@@ -117,7 +117,7 @@ Exit codes: 0 ok, 1 findings at or above --fail-on, 2 usage or file error
 A finding that looks wrong, or a risk that was missed: https://github.com/akshay1410/agentgovern/issues/new/choose`;
 
 function fail(message: string): never {
-  process.stderr.write(`apc: ${message}\n`);
+  process.stderr.write(`agentgovern: ${message}\n`);
   process.exit(2);
 }
 
@@ -178,7 +178,7 @@ function runToken(args: string[]): void {
   }
   const source = positionals[0] as string;
   if (source.split('.').length === 3 && source.length > 40) {
-    fail('that looks like a token on the command line, which shell history would keep. Use: pbpaste | apc token -');
+    fail('that looks like a token on the command line, which shell history would keep. Use: pbpaste | agentgovern token -');
   }
   let text: string;
   try {
@@ -257,7 +257,7 @@ async function runServe(args: string[]): Promise<void> {
       options: { port: { type: 'string', default: '8080' }, 'no-open': { type: 'boolean', default: false } },
     });
   } catch (err) {
-    return fail(`${(err as Error).message}\n\nUsage: apc serve [--port N] [--no-open]`);
+    return fail(`${(err as Error).message}\n\nUsage: agentgovern serve [--port N] [--no-open]`);
   }
   const port = Number(parsed.values.port);
   if (!Number.isInteger(port) || port < 0 || port > 65535) return fail('--port must be a number from 0 to 65535.');
@@ -334,25 +334,25 @@ function runLock(mode: 'lock' | 'verify', args: string[]): void {
   const lockPath = resolve(cwd, parsed.values.file as string);
   if (mode === 'lock') {
     writeFileSync(lockPath, `${JSON.stringify(current, null, 2)}\n`);
-    process.stderr.write(`apc: locked ${Object.keys(current.entries).length} entries in ${shownPath(cwd, lockPath)}\n`);
+    process.stderr.write(`agentgovern: locked ${Object.keys(current.entries).length} entries in ${shownPath(cwd, lockPath)}\n`);
     return;
   }
   let lock;
   try {
     lock = parseLock(readFileSync(lockPath, 'utf8'));
   } catch (err) {
-    return fail(`could not read the lock file ${parsed.values.file}: ${(err as Error).message}. Run "apc lock" first.`);
+    return fail(`could not read the lock file ${parsed.values.file}: ${(err as Error).message}. Run "agentgovern lock" first.`);
   }
   const diff = compareLock(lock, current);
   const total = diff.changed.length + diff.added.length + diff.removed.length;
   if (total === 0) {
-    process.stdout.write(`apc: ${Object.keys(current.entries).length} entries match the lock.\n`);
+    process.stdout.write(`agentgovern: ${Object.keys(current.entries).length} entries match the lock.\n`);
     return;
   }
   for (const k of diff.changed) process.stdout.write(`changed  ${k}\n`);
   for (const k of diff.added) process.stdout.write(`added    ${k}\n`);
   for (const k of diff.removed) process.stdout.write(`removed  ${k}\n`);
-  process.stdout.write('\nReview the change, then run "apc lock" to accept it.\n');
+  process.stdout.write('\nReview the change, then run "agentgovern lock" to accept it.\n');
   process.exitCode = 1;
 }
 
@@ -554,7 +554,7 @@ async function runJudge(files: ConfigFile[], scanned: ScanResult, opt: { url: st
   }
   const sending = judgeable(files);
   if (sending.length === 0) {
-    process.stderr.write('apc: --judge found no skill or instruction files to read.\n');
+    process.stderr.write('agentgovern: --judge found no skill or instruction files to read.\n');
     return scanned;
   }
   if (!endpoint.loopback && !opt.yes) {
@@ -568,7 +568,7 @@ async function runJudge(files: ConfigFile[], scanned: ScanResult, opt: { url: st
       rl.close();
     }
   } else if (endpoint.loopback) {
-    process.stderr.write(`apc: --judge is sending instruction text to ${endpoint.host}, a model on this machine.\n`);
+    process.stderr.write(`agentgovern: --judge is sending instruction text to ${endpoint.host}, a model on this machine.\n`);
   }
   const outcome = await judgeFiles(files, scanned.findings, {
     url: opt.url,
@@ -577,9 +577,9 @@ async function runJudge(files: ConfigFile[], scanned: ScanResult, opt: { url: st
     ...(process.env.APC_JUDGE_API_KEY ? { apiKey: process.env.APC_JUDGE_API_KEY } : {}),
     fetch: (url, init) => fetch(url, init),
   });
-  for (const e of outcome.errors) process.stderr.write(`apc: model review of ${e.file} failed: ${e.reason}\n`);
+  for (const e of outcome.errors) process.stderr.write(`agentgovern: model review of ${e.file} failed: ${e.reason}\n`);
   process.stderr.write(
-    `apc: model review read ${outcome.filesSent} file${outcome.filesSent === 1 ? '' : 's'}, left out ${outcome.linesRemoved} credential line${outcome.linesRemoved === 1 ? '' : 's'}, added ${outcome.findings.length} finding${outcome.findings.length === 1 ? '' : 's'}. A model can be wrong or be steered by the file: an unflagged file is not shown to be safe.\n`,
+    `agentgovern: model review read ${outcome.filesSent} file${outcome.filesSent === 1 ? '' : 's'}, left out ${outcome.linesRemoved} credential line${outcome.linesRemoved === 1 ? '' : 's'}, added ${outcome.findings.length} finding${outcome.findings.length === 1 ? '' : 's'}. A model can be wrong or be steered by the file: an unflagged file is not shown to be safe.\n`,
   );
   const findings = [...scanned.findings, ...outcome.findings].sort(
     (a, b) => SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity] || a.file.localeCompare(b.file) || a.ruleId.localeCompare(b.ruleId),
@@ -623,7 +623,7 @@ async function main(): Promise<void> {
   }
   if (sub === 'mcp') {
     if (process.stdin.isTTY) {
-      process.stderr.write('apc mcp speaks MCP over standard input and output. Add it to an AI client instead of running it by hand: npx agentgovern mcp\n');
+      process.stderr.write('agentgovern mcp speaks MCP over standard input and output. Add it to an AI client instead of running it by hand: npx agentgovern mcp\n');
     }
     void runMcp(process.stdin, process.stdout, { cwd: process.cwd(), userFiles });
     return;
@@ -634,9 +634,9 @@ async function main(): Promise<void> {
   }
   if (sub === 'explain') {
     const id = process.argv[3];
-    if (!id) fail('give a rule id, for example: apc explain APC-CT-004. Run "apc rules" to list them.');
+    if (!id) fail('give a rule id, for example: agentgovern explain APC-CT-004. Run "agentgovern rules" to list them.');
     const rule = findRule(id);
-    if (!rule) fail(`no rule named ${id}. Run "apc rules" to list them.`);
+    if (!rule) fail(`no rule named ${id}. Run "agentgovern rules" to list them.`);
     process.stdout.write(`${formatRuleExplain(rule, useColor(process.argv.includes('--no-color')))}\n`);
     return;
   }
@@ -651,7 +651,7 @@ async function main(): Promise<void> {
     try {
       const out = redactConfig(text);
       process.stdout.write(`${out.text}\n`);
-      process.stderr.write(`apc: ${out.count} value${out.count === 1 ? '' : 's'} replaced. Comments are not kept.\n`);
+      process.stderr.write(`agentgovern: ${out.count} value${out.count === 1 ? '' : 's'} replaced. Comments are not kept.\n`);
     } catch (err) {
       fail(`not a config the tool can read: ${(err as Error).message}`);
     }
@@ -675,7 +675,7 @@ async function main(): Promise<void> {
       return fail((err as Error).message);
     }
     const rule = args.positionals[0];
-    if (!rule) return fail('usage: apc ignore <rule> --reason "why" [--server <name>] [--file <path>] [--until 2026-12-31]');
+    if (!rule) return fail('usage: agentgovern ignore <rule> --reason "why" [--server <name>] [--file <path>] [--until 2026-12-31]');
     const path = args.values.config as string;
     try {
       const existing = existsSync(path) ? readFileSync(path, 'utf8') : undefined;
@@ -690,7 +690,7 @@ async function main(): Promise<void> {
     } catch (err) {
       return fail((err as Error).message);
     }
-    process.stdout.write(`apc: added a suppression for ${rule} to ${path}. Review it before you commit.\n`);
+    process.stdout.write(`agentgovern: added a suppression for ${rule} to ${path}. Review it before you commit.\n`);
     return;
   }
   if (sub === 'init') {
@@ -748,7 +748,7 @@ async function main(): Promise<void> {
     fail('--fail-on must be high, medium, low or none.');
   }
   const extraIgnore = (values.ignore ?? []).flatMap((v) => v.split(',')).map((v) => v.trim().toUpperCase()).filter(Boolean);
-  for (const id of extraIgnore) if (!findRule(id)) fail(`--ignore: no rule named ${id}. Run "apc rules" to list them.`);
+  for (const id of extraIgnore) if (!findRule(id)) fail(`--ignore: no rule named ${id}. Run "agentgovern rules" to list them.`);
 
   const cwd = process.cwd();
   const targets = resolveTargets(positionals, { user: values.user, cwd });
@@ -795,7 +795,7 @@ async function main(): Promise<void> {
     } catch (err) {
       fail(`could not write ${writeBaseline}: ${(err as Error).message}`);
     }
-    process.stderr.write(`apc: baseline saved to ${writeBaseline} (${base.findings.length} finding${base.findings.length === 1 ? '' : 's'}).\n`);
+    process.stderr.write(`agentgovern: baseline saved to ${writeBaseline} (${base.findings.length} finding${base.findings.length === 1 ? '' : 's'}).\n`);
     return;
   }
   if (values.baseline) {
@@ -829,13 +829,13 @@ async function main(): Promise<void> {
     } catch (err) {
       fail(`could not write ${outFile}: ${(err as Error).message}`);
     }
-    process.stderr.write(`apc: report written to ${outFile}.\n`);
+    process.stderr.write(`agentgovern: report written to ${outFile}.\n`);
   } else {
     process.stdout.write(`${output}\n`);
   }
 
   if (format === 'text' && failOn === 'none' && result.findings.some((f) => f.severity === 'high')) {
-    process.stderr.write('apc: high findings do not fail this run. In CI, add --fail-on high to exit with code 1.\n');
+    process.stderr.write('agentgovern: high findings do not fail this run. In CI, add --fail-on high to exit with code 1.\n');
   }
   if (meetsThreshold(result.findings, failOn as Severity | 'none')) process.exit(1);
 }

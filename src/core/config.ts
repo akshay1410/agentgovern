@@ -38,7 +38,7 @@ export function parseApcConfig(text: string): ApcConfig {
   const cfg: ApcConfig = { ignore: [], severity: {}, suppress: [] };
   const checkId = (id: unknown, where: string): string => {
     if (typeof id !== 'string' || !known.has(id)) {
-      throw new Error(`${where}: "${String(id)}" is not a rule id. Run "apc rules" to list them.`);
+      throw new Error(`${where}: "${String(id)}" is not a rule id. Run "agentgovern rules" to list them.`);
     }
     return id;
   };
@@ -146,7 +146,7 @@ export function applyConfig(
  * loader does. Comments in an existing file are not kept.
  */
 export function addSuppression(text: string | undefined, entry: Suppression): string {
-  if (!known.has(entry.rule)) throw new Error(`"${entry.rule}" is not a rule id. Run "apc rules" to list them.`);
+  if (!known.has(entry.rule)) throw new Error(`"${entry.rule}" is not a rule id. Run "agentgovern rules" to list them.`);
   if (entry.reason.trim().length < 3) throw new Error('give a reason, so the next reader knows why (--reason "...").');
   if (entry.until !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(entry.until)) {
     throw new Error('--until must look like 2026-12-31.');

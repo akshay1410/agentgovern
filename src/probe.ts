@@ -5,7 +5,7 @@ import { isReference, looksLikeSecret } from './core/secrets';
 import type { ServerEntry } from './core/types';
 
 /**
- * `apc probe` is the one place the tool starts or contacts a server. It is opt-in, each server is
+ * `agentgovern probe` is the one place the tool starts or contacts a server. It is opt-in, each server is
  * confirmed first, and it only asks for the tool list: it never calls a tool and never calls a model.
  */
 

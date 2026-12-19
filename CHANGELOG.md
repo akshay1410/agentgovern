@@ -2,6 +2,11 @@
 
 All notable changes. The project is pre-1.0, so rules and output may change between 0.x releases. Dates are all 2026-12-18 up to 0.9.1, because the first nine versions were published on the first day.
 
+## 0.9.10
+
+- The command is called `agentgovern` everywhere: in help, messages, hints and docs. `apc` still exists as a short name for the same program, but nothing tells you to type it any more, because it is not there when you run with `npx`.
+- Docs say plainly that `npx` runs it with nothing installed, and that a global install lets you drop the `npx`.
+
 ## 0.9.9
 
 - Site: a Connect page with copy-paste setup for VS Code Copilot, Claude Code, Claude Desktop, Cursor, Codex CLI and Gemini CLI, plus CI (GitHub Actions, GitLab, any pipeline, pre-commit), local use and prompts to try.

@@ -1,6 +1,6 @@
 <!-- title: How the MCP and agent checks work | description: How AgentGovern reads an MCP config, agent settings, skill files or token, the five controls it checks against, what a clean result means, and worked examples with real output. -->
 <h1>How it works</h1>
-<p class="lead">The tool reads a config file or an access token, works out what an agent could do with it, and reports against five controls. It never runs a server or sends anything off your machine unless you ask for <code>apc probe</code>, <code>apc packages</code> or <code>--judge</code>. Each says what it sends and asks first.</p>
+<p class="lead">The tool reads a config file or an access token, works out what an agent could do with it, and reports against five controls. It never runs a server or sends anything off your machine unless you ask for <code>agentgovern probe</code>, <code>agentgovern packages</code> or <code>--judge</code>. Each says what it sends and asks first.</p>
 
 
 <h2 id="how">From file to findings</h2>
@@ -154,7 +154,7 @@
   <thead><tr><th scope="col">Signal</th><th scope="col">What it can answer</th><th scope="col">Status here</th></tr></thead>
   <tbody>
     <tr><th scope="row">Config file</th><td>Are secrets written in the file? Is there a fixed token? Does anything run unattended?</td><td><span class="chip built"><span class="dotc"></span>Built</span></td></tr>
-    <tr><th scope="row">The token itself</th><td>Who is the subject, is there an acting-party claim, which audience and scopes does it carry, when does it expire?</td><td><span class="chip built"><span class="dotc"></span>Built</span> Runs on <a href="../use/#token"><code>apc token</code></a> and the Token tab. No signature check.</td></tr>
+    <tr><th scope="row">The token itself</th><td>Who is the subject, is there an acting-party claim, which audience and scopes does it carry, when does it expire?</td><td><span class="chip built"><span class="dotc"></span>Built</span> Runs on <a href="../use/#token"><code>agentgovern token</code></a> and the Token tab. No signature check.</td></tr>
     <tr><th scope="row">The server's sign-in metadata</th><td>Does a remote server advertise OAuth, and does it name the resource a token is for?</td><td><span class="chip planned"><span class="dotc"></span>Not built</span> Needs a network request, so it would be a separate, opt-in command.</td></tr>
     <tr><th scope="row">Logs and traces</th><td>Does each action record who asked, which agent acted, what was called, with which arguments, whether it was allowed, and what came back? This is the evidence control.</td><td><span class="chip next"><span class="dotc"></span>Planned</span> A paste-a-log check that looks for those fields.</td></tr>
     <tr><th scope="row">Other config sources</th><td>Agent permission files, editor settings, container and deployment files for agent services.</td><td><span class="chip planned"><span class="dotc"></span>Not built</span> The config reader is the part most easily extended.</td></tr>

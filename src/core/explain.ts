@@ -21,7 +21,7 @@ export function formatRuleList(color: boolean): string {
   for (const r of rules) {
     out.push(`  ${r.id}  ${sev(color, r.severity)} ${r.control.padEnd(14)} ${r.covers}`);
   }
-  out.push('', paint(color, 'dim', 'Run "apc explain <id>" for the reasoning and the fix.'));
+  out.push('', paint(color, 'dim', 'Run "agentgovern explain <id>" for the reasoning and the fix.'));
   return out.join('\n');
 }
 

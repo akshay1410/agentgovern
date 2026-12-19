@@ -62,7 +62,7 @@ export function initLogsView(): { load: (text: string) => void } {
           'section',
           { class: 'card soft' },
           h('h2', {}, 'That file is too large for the page'),
-          h('p', { class: 'muted' }, 'Logs over 20 MB are better checked on the command line: apc logs <file>.'),
+          h('p', { class: 'muted' }, 'Logs over 20 MB are better checked on the command line: agentgovern logs <file>.'),
         ),
       );
       return;

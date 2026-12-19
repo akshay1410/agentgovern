@@ -121,7 +121,7 @@ export function formatText(result: ScanResult, opts: TextOptions): string {
         'dim',
         [
           opts.verbose ? null : 'Run with --verbose for the reasoning behind each finding.',
-          'Accept a finding you have reviewed: apc ignore <rule> --server <name> --reason "why".',
+          'Accept a finding you have reviewed: agentgovern ignore <rule> --server <name> --reason "why".',
         ]
           .filter(Boolean)
           .join('\n'),

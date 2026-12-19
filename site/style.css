@@ -1377,3 +1377,21 @@ table.plain tbody tr:hover { background: var(--accent-soft); }
 .steps-row li code { display: block; margin-top: 6px; padding: 7px 10px; border-radius: 8px; background: #0a0f1a; color: #d4dcea; border: 1px solid #243049; font: 12px/1.5 var(--mono); overflow-wrap: anywhere; }
 a.plug-card { color: inherit; text-decoration: none; }
 a.plug-card h3 { color: var(--ink); }
+
+/* Layout fixes found by checking rendered pages */
+.flow-card { margin-inline: 0; }
+.plug-card { align-content: stretch; grid-template-rows: auto auto 1fr auto; }
+.plug-card .more { align-self: end; }
+table.plain td:first-child code, .doc table td:first-child code { white-space: nowrap; }
+.toc-inline { display: none; margin: 0 0 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.toc-inline summary { cursor: pointer; padding: 12px 16px; font-weight: 650; font-size: 0.92rem; }
+.toc-inline ol { list-style: none; margin: 0; padding: 0 8px 10px; display: grid; gap: 2px; }
+.toc-inline a { display: block; padding: 9px 10px; border-radius: 8px; color: var(--ink-2); text-decoration: none; }
+.toc-inline a:hover { background: var(--surface-2); color: var(--ink); }
+@media (max-width: 1000px) { .toc-inline { display: block; } }
+@media (max-width: 640px) {
+  .tabbtn { min-height: 42px; }
+  .copy { min-height: 34px; padding-inline: 12px; }
+  .plug-card .more, .more { padding-block: 8px; }
+}
+@media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

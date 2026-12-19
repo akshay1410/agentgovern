@@ -250,7 +250,7 @@ function surveyBlock(): string {
       const share = surveyPct(n);
       const width = Math.max(1, Math.min(100, share));
       const sev = rule?.severity ?? 'low';
-      return `<li><span class="bar-label"><a href="../rules/#${id}">${id}</a><small>${rule ? inline(rule.covers) : ''}</small></span><span class="bar-track" aria-hidden="true"><span class="bar-fill sev-${sev} bar-${width}"></span></span><span class="bar-val"><b>${share}%</b> <small>${n} files</small></span></li>`;
+      return `<li><span class="bar-label"><a href="../rules/#${id}">${id}</a><small>${rule ? inline(rule.covers) : ''}</small></span><span class="bar-track" aria-hidden="true"><span class="bar-fill sev-${sev} bar-${width}"></span></span><span class="bar-val"><b>${share === 0 ? '&lt;1' : share}%</b> <small>${n} ${n === 1 ? 'file' : 'files'}</small></span></li>`;
     })
     .join('');
   return `${surveyStats()}<figure class="barchart"><figcaption><strong>Share of configs each rule fired in</strong><span class="muted small">Bar colour is the rule's severity: <i class="key sev-high"></i>high <i class="key sev-medium"></i>medium <i class="key sev-low"></i>low</span></figcaption><ol class="bars">${rows}</ol></figure><p class="muted small">Source: ${SURVEY.source}, checked on ${SURVEY.collectedOn} with version ${SURVEY.toolVersion}. ${SURVEY.sampled} files were downloaded and ${SURVEY.skipped} were skipped because they could not be read or declared no servers. The sample is whatever search returned first, forks were left out, and only files committed to a repository were seen. It is a rough picture, not the state of every MCP user. Only counts are kept; no file, repository or value is stored or published.</p>`;
@@ -437,7 +437,9 @@ function docBody(body: string, name: string): string {
   if (TOC_PAGES.has(name)) ({ body: rest, toc } = withToc(rest));
   const hero = `  <div class="doc-hero"><div class="doc-hero-in"><div class="wrap"><h1>${h1[1]}</h1>${lead ? `<p class="lead">${lead[1]}</p>` : ''}</div></div></div>`;
   if (toc === '') return `${hero}\n  <main id="content" class="doc">\n${rest}\n  </main>`;
-  return `${hero}\n  <div class="doc-layout">\n  <main id="content" class="doc">\n${rest}\n  </main>\n  ${toc}\n  </div>`;
+  const list = /<ol>[\s\S]*?<\/ol>/.exec(toc)?.[0] ?? '';
+  const inline = list ? `<details class="toc-inline"><summary>On this page</summary>${list}</details>\n` : '';
+  return `${hero}\n  <div class="doc-layout">\n  <main id="content" class="doc">\n${inline}${rest}\n  </main>\n  ${toc}\n  </div>`;
 }
 
 let count = 0;

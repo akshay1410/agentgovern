@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AgentGovern launch video</title>
+<style>
+  :root {
+    --bg: #080c14; --surface: #111724; --surface-2: #171f31; --line: #243049;
+    --ink: #e8edf7; --ink-2: #c3cde0; --muted: #8b97ad;
+    --accent: #4fd1c5; --violet: #8b8ff5; --red: #ff6b6b; --amber: #f5b94e; --green: #5fd48a;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    --mono: "SF Mono", Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+  #stage::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(55% 50% at 12% 0%, rgba(79, 209, 197, 0.20), transparent 70%),
+      radial-gradient(50% 50% at 92% 8%, rgba(139, 143, 245, 0.22), transparent 70%),
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 60px 60px,
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 60px 60px;
+  }
+
+  /* generic reveal: appears at --at seconds */
+  .a { opacity: 0; animation: pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--at) * 1s) both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+  /* scenes: visible from --s for --d seconds */
+  .scene {
+    position: absolute; inset: 0; padding: 70px 110px;
+    animation: fin 0.5s linear calc(var(--s) * 1s) backwards, fout 0.5s linear calc((var(--s) + var(--d) - 0.5) * 1s) forwards;
+  }
+  @keyframes fin { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fout { from { opacity: 1; } to { opacity: 0; } }
+
+  .brand { position: absolute; top: 44px; left: 110px; display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 30px; letter-spacing: -0.02em; }
+  .brand i { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--violet)); display: block; }
+  .step { position: absolute; top: 52px; right: 110px; font-size: 22px; color: var(--muted); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  h1.big { font-size: 112px; line-height: 1.04; letter-spacing: -0.04em; font-weight: 800; }
+  h2.title { font-size: 76px; line-height: 1.05; letter-spacing: -0.035em; font-weight: 800; margin-top: 70px; }
+  .grad { background: linear-gradient(90deg, var(--accent), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { font-size: 36px; color: var(--ink-2); margin-top: 26px; line-height: 1.35; }
+  .tiny { font-size: 22px; color: var(--muted); }
+
+  /* scene 1 */
+  #s1 { display: flex; flex-direction: column; justify-content: center; }
+  #s1 .kick { font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 26px; }
+  #s1 .chips { display: flex; gap: 18px; margin-top: 48px; }
+  .chip { font-size: 28px; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--line); background: rgba(17, 23, 36, 0.8); color: var(--ink-2); }
+  .chip.bad { border-color: rgba(255, 107, 107, 0.5); color: #ffb3b3; }
+
+  /* terminal */
+  .term { margin-top: 36px; width: 1700px; border: 1px solid var(--line); border-radius: 20px; background: #0a0f1a; box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.9); overflow: hidden; }
+  .term-bar { height: 54px; display: flex; align-items: center; gap: 10px; padding: 0 22px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .term-bar i { width: 15px; height: 15px; border-radius: 50%; background: #3a4660; display: block; }
+  .term-bar span { margin-left: 14px; color: var(--muted); font-size: 20px; }
+  .term-body { padding: 26px 34px; font: 29px/1.5 var(--mono); height: 700px; color: #d4dcea; overflow: hidden; }
+  .term-body .row { display: flex; gap: 18px; white-space: nowrap; }
+  .prompt { color: var(--accent); }
+  .type { display: inline-block; overflow: hidden; white-space: nowrap; width: 0; vertical-align: bottom; animation: typing calc(var(--n) * 0.045s) steps(var(--n)) calc(var(--at) * 1s) forwards; }
+  @keyframes typing { to { width: calc(var(--n) * 1ch); } }
+  .caret { display: inline-block; width: 14px; height: 30px; background: var(--accent); vertical-align: bottom; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .pill { display: inline-block; min-width: 128px; text-align: center; font: 700 22px/1 var(--sans); letter-spacing: 0.04em; padding: 6px 0; border-radius: 6px; }
+  .pill.high { background: rgba(255, 107, 107, 0.18); color: var(--red); }
+  .pill.med { background: rgba(245, 185, 78, 0.18); color: var(--amber); }
+  .fix { color: var(--muted); padding-left: 146px; }
+  .id { color: var(--violet); margin-left: auto; }
+  .dim { color: var(--muted); }
+  .ok { color: var(--green); }
+
+  /* browser */
+  .browser { position: absolute; left: 310px; top: 250px; width: 1300px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--surface); box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.9); }
+  .browser-bar { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+  .browser-bar i { width: 14px; height: 14px; border-radius: 50%; background: #3a4660; display: block; }
+  .browser-bar .url { margin-left: 18px; flex: 1; max-width: 560px; background: #0a0f1a; border-radius: 9px; padding: 8px 16px; margin-top: 0; font-size: 21px; font-weight: 500; color: var(--ink-2); }
+  .browser-view { position: relative; width: 1300px; height: 700px; overflow: hidden; }
+  .browser-view img { position: absolute; left: 0; top: 0; width: 1300px; transform-origin: 40% 25%; }
+  .zoom { animation: zoom 8.5s ease-in-out calc(var(--at) * 1s) both; }
+  @keyframes zoom { from { transform: scale(1); } to { transform: scale(1.14) translate(-1%, -2%); } }
+  .swap { animation: pop2 0.6s linear calc(var(--at) * 1s) both; }
+  @keyframes pop2 { from { opacity: 0; } to { opacity: 1; } }
+  .callout { position: absolute; font-size: 30px; font-weight: 700; padding: 14px 26px; border-radius: 14px; background: linear-gradient(90deg, var(--accent), var(--violet)); color: #04201f; box-shadow: 0 20px 50px -10px rgba(79, 209, 197, 0.5); }
+
+  /* chat */
+  .chat { position: absolute; left: 110px; top: 260px; width: 960px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.9); overflow: hidden; }
+  .chat-head { padding: 18px 28px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 22px; color: var(--muted); }
+  .chat-body { padding: 28px; display: grid; gap: 20px; height: 600px; align-content: start; }
+  .bubble { font-size: 30px; line-height: 1.4; padding: 18px 26px; border-radius: 18px; max-width: 840px; }
+  .bubble.user { justify-self: end; background: rgba(139, 143, 245, 0.18); border: 1px solid rgba(139, 143, 245, 0.4); }
+  .bubble.bot { background: var(--surface-2); border: 1px solid var(--line); }
+  .tool { font: 24px var(--mono); color: var(--accent); padding: 10px 18px; border: 1px dashed rgba(79, 209, 197, 0.5); border-radius: 12px; justify-self: start; }
+  .bot .li { display: flex; gap: 14px; align-items: baseline; margin-top: 8px; font-size: 28px; }
+  .bot .li .pill { min-width: 112px; font-size: 20px; }
+  .side { position: absolute; left: 1150px; top: 260px; width: 660px; }
+  .clients { display: flex; flex-wrap: wrap; gap: 14px; }
+  .code { margin-top: 28px; background: #0a0f1a; border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; font: 25px/1.5 var(--mono); color: #d4dcea; white-space: pre-wrap; word-break: break-all; }
+  .tag { display: inline-block; font-size: 20px; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 4px 12px; }
+
+  /* CI */
+  .yaml { position: absolute; left: 110px; top: 260px; width: 1000px; background: #0a0f1a; border: 1px solid var(--line); border-radius: 20px; padding: 30px 38px; font: 29px/1.55 var(--mono); color: #d4dcea; }
+  .yaml .k { color: var(--violet); } .yaml .v { color: var(--accent); }
+  .pr { position: absolute; left: 1180px; top: 260px; width: 630px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); padding: 30px; }
+  .pr h3 { font-size: 28px; color: var(--ink-2); margin-bottom: 22px; font-weight: 600; }
+  .check { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); margin-top: 14px; font-size: 27px; }
+  .check b { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; color: #04141a; }
+  .check.fail { border-color: rgba(255, 107, 107, 0.5); background: rgba(255, 107, 107, 0.08); }
+  .check.fail b { background: var(--red); } .check.pass b { background: var(--green); }
+  .check small { display: block; font-size: 21px; color: var(--muted); }
+
+  /* CTA */
+  #s6 { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .cmd { margin-top: 50px; font: 700 92px/1 var(--mono); padding: 34px 56px; border-radius: 26px; background: #0a0f1a; border: 1px solid var(--line); color: var(--ink); box-shadow: 0 0 0 1px rgba(79, 209, 197, 0.25), 0 40px 120px -30px rgba(79, 209, 197, 0.45); }
+  .cmd span { color: var(--accent); }
+  .cta-chips { display: flex; gap: 18px; margin-top: 46px; }
+  .url { margin-top: 44px; font-size: 44px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. hook -->
+  <section class="scene" id="s1" style="--s:0; --d:4.6">
+    <div class="kick a" style="--at:0.2">AgentGovern</div>
+    <h1 class="big a" style="--at:0.5">Your AI agent's config<br><span class="grad">can hand over your home folder.</span></h1>
+    <div class="chips">
+      <span class="chip bad a" style="--at:1.8">Tools that run without asking</span>
+      <span class="chip bad a" style="--at:2.2">Tokens in plain text</span>
+      <span class="chip bad a" style="--at:2.6">Unpinned server code</span>
+    </div>
+  </section>
+
+  <!-- 2. terminal -->
+  <section class="scene" id="s2" style="--s:4.1; --d:13">
+    <div class="brand"><i></i>AgentGovern</div><div class="step">1 &middot; Run it</div>
+    <h2 class="title a" style="--at:4.4">One command. <span class="grad">Plain-English findings.</span></h2>
+    <div class="term a" style="--at:4.8">
+      <div class="term-bar"><i></i><i></i><i></i><span>zsh</span></div>
+      <div class="term-body">
+        <div class="row"><span class="prompt">$</span><span><span class="type" style="--n:32; --at:5.4">npx agentgovern examples/risky</span><span class="caret"></span></span></div>
+        <div class="row a" style="--at:7.0"><span class="dim">10 findings (5 high, 4 medium, 1 low) in 1 file. 39 rules checked.</span></div>
+        <div class="row a" style="--at:7.6;margin-top:12px"><span class="pill high">HIGH</span><span>Tools run without asking</span><span class="id">APC-AP-001</span></div>
+        <div class="row a fix" style="--at:8.0">Fix: limit auto-approve to read-only tools.</div>
+        <div class="row a" style="--at:9.0"><span class="pill high">HIGH</span><span>Access to a whole drive or home folder</span><span class="id">APC-AZ-001</span></div>
+        <div class="row a fix" style="--at:9.4">Fix: give the server only the project folder.</div>
+        <div class="row a" style="--at:10.4"><span class="pill high">HIGH</span><span>Remote server reached over plain http</span><span class="id">APC-CT-002</span></div>
+        <div class="row a fix" style="--at:10.8">Fix: use an https URL.</div>
+        <div class="row a" style="--at:11.8"><span class="pill high">HIGH</span><span>Credential written directly in the config</span><span class="id">APC-ID-001</span></div>
+        <div class="row a fix" style="--at:12.2">Fix: use an environment variable. Rotate the exposed key.</div>
+        <div class="row a" style="--at:13.2"><span class="pill med">MEDIUM</span><span>Server code is not pinned to a version</span><span class="id">APC-CT-001</span></div>
+        <div class="row a" style="--at:14.4;margin-top:14px"><span class="ok">&#10003; Nothing uploaded. Nothing installed. No account.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. browser -->
+  <section class="scene" id="s3" style="--s:16.6; --d:9.6">
+    <div class="brand"><i></i>AgentGovern</div><div class="step">2 &middot; Or in the browser</div>
+    <h2 class="title a" style="--at:17.0">Paste a config. <span class="grad">Nothing leaves your machine.</span></h2>
+    <div class="browser a" style="--at:17.5; top:250px; left:310px">
+      <div class="browser-bar"><i></i><i></i><i></i><div class="url">agentgovern.org/check</div></div>
+      <div class="browser-view">
+        <img class="zoom" src="assets/check.png" style="--at:17.6" alt="">
+        <img class="swap" src="assets/survey.png" style="--at:22.4" alt="">
+      </div>
+    </div>
+    <div class="callout a" style="--at:18.6; left:1290px; top:340px">Runs in your browser</div>
+    <div class="callout a" style="--at:23.0; left:1250px; top:900px">What we found in public configs</div>
+  </section>
+
+  <!-- 4. assistant -->
+  <section class="scene" id="s4" style="--s:25.9; --d:11.4">
+    <div class="brand"><i></i>AgentGovern</div><div class="step">3 &middot; In your assistant</div>
+    <h2 class="title a" style="--at:26.3">Or just <span class="grad">ask your assistant.</span></h2>
+    <div class="chat a" style="--at:26.8">
+      <div class="chat-head"><span>Agent chat</span><span class="tag">illustrative</span></div>
+      <div class="chat-body">
+        <div class="bubble user a" style="--at:27.4">Check my MCP setup with agentgovern.</div>
+        <div class="tool a" style="--at:28.4">&#9881; agentgovern &middot; check_config</div>
+        <div class="bubble bot a" style="--at:29.2">
+          Found 10 issues. The worst first:
+          <div class="li a" style="--at:29.8"><span class="pill high">HIGH</span>files: write_file runs without asking</div>
+          <div class="li a" style="--at:30.4"><span class="pill high">HIGH</span>github: a token is written in the config</div>
+          <div class="li a" style="--at:31.0"><span class="pill med">MEDIUM</span>Server code is not pinned</div>
+          <div class="li a" style="--at:31.8">Want me to apply the fixes?</div>
+        </div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="tiny a" style="--at:28.0">Works with</div>
+      <div class="clients" style="margin-top:14px">
+        <span class="chip a" style="--at:28.4">VS Code Copilot</span><span class="chip a" style="--at:28.6">Claude Code</span><span class="chip a" style="--at:28.8">Claude Desktop</span><span class="chip a" style="--at:29.0">Cursor</span><span class="chip a" style="--at:29.2">Codex CLI</span><span class="chip a" style="--at:29.4">Gemini CLI</span>
+      </div>
+      <div class="code a" style="--at:32.4">claude mcp add agentgovern \
+  -- npx -y agentgovern@0.9.10 mcp</div>
+      <div class="tiny a" style="--at:33.4; margin-top:18px">One line. Read-only. No key. No model call.</div>
+    </div>
+  </section>
+
+  <!-- 5. CI -->
+  <section class="scene" id="s5" style="--s:36.9; --d:7.6">
+    <div class="brand"><i></i>AgentGovern</div><div class="step">4 &middot; In your pipeline</div>
+    <h2 class="title a" style="--at:37.3">Fail the pull request. <span class="grad">Not production.</span></h2>
+    <div class="yaml a" style="--at:37.8">
+<span class="k">steps:</span><br>
+&nbsp;&nbsp;- <span class="k">uses:</span> actions/checkout@v4<br>
+&nbsp;&nbsp;- <span class="k">uses:</span> <span class="v">akshay1410/agentgovern@v0.9.10</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">with:</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">fail-on:</span> <span class="v">high</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">upload-sarif:</span> <span class="v">true</span>
+    </div>
+    <div class="pr a" style="--at:38.6">
+      <h3>Pull request checks</h3>
+      <div class="check fail a" style="--at:39.4"><b>&#10005;</b><div>agentgovern<small>4 high findings. Merge blocked.</small></div></div>
+      <div class="check pass a" style="--at:40.2"><b>&#10003;</b><div>Code scanning<small>Findings appear in the Security tab</small></div></div>
+      <div class="check pass a" style="--at:41.0"><b>&#10003;</b><div>GitLab, Jenkins, Azure, CircleCI<small>JUnit and Markdown reports</small></div></div>
+    </div>
+  </section>
+
+  <!-- 6. CTA -->
+  <section class="scene" id="s6" style="--s:44.1; --d:7">
+    <h1 class="big a" style="--at:44.5; font-size:96px">Know what your agents<br><span class="grad">can do</span> before they do it.</h1>
+    <div class="cmd a" style="--at:45.6"><span>$</span> npx agentgovern .</div>
+    <div class="cta-chips">
+      <span class="chip a" style="--at:46.4">Free and open source</span><span class="chip a" style="--at:46.7">Runs on your machine</span><span class="chip a" style="--at:47.0">No account</span>
+    </div>
+    <div class="url grad a" style="--at:47.6">agentgovern.org</div>
+  </section>
+
+</div>
+<script>
+  // Deterministic seek: every animation is a pure function of time, so the renderer can step frame by frame.
+  window.seek = (t) => {
+    for (const a of document.getAnimations()) { a.pause(); a.currentTime = t * 1000; }
+  };
+  window.seek(0);
+</script>
+</body>
+</html>

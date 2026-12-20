@@ -1,7 +1,7 @@
 {
   "lead": 0.5,
-  "gap": 0.3,
-  "tail": 0.9,
+  "gap": 0.25,
+  "tail": 0.8,
   "overlap": 0.4,
   "scenes": [
     { "id": "s1", "min": 6, "lines": [
@@ -10,44 +10,44 @@
       "A token left in plain text.",
       "Server code nobody pinned."
     ] },
-    { "id": "s2", "min": 14, "lines": [
+    { "id": "s2", "min": 11, "lines": [
       "Agent Govern checks all of that, with one command.",
-      "Point it at a folder, and it answers in plain English, with the fix for each problem.",
-      "Nothing is uploaded, nothing is installed, and there is no account."
+      "It answers in plain English, with the fix for each problem.",
+      "Nothing uploaded. Nothing installed. No account."
     ] },
-    { "id": "s3", "min": 12, "lines": [
+    { "id": "s3", "min": 10, "lines": [
       "Want it always at hand? Install it once.",
       "Then the short command, A P C, does the same job.",
-      "It even catches the quiet risk: a setup with your files, untrusted content, and a way out, all in one session."
+      "It even catches a quiet risk: your files, untrusted content, and a way out, in one setup."
     ] },
-    { "id": "s4", "min": 16, "lines": [
+    { "id": "s4", "min": 13, "lines": [
       "Prefer a web page? Paste a config into the checker.",
-      "It runs entirely in your browser. The page blocks every network request, so nothing leaves your machine.",
-      "Save it, and it even works offline.",
-      "We also published what it finds across public configs."
+      "It runs in your browser, and the page blocks every network request.",
+      "Save it, and it works offline.",
+      "We also published what it finds in public configs."
     ] },
-    { "id": "s5", "min": 11, "lines": [
+    { "id": "s5", "min": 9, "lines": [
       "Or just ask your assistant.",
       "One line adds it to VS Code Copilot, Claude, Cursor, and more.",
       "It is read-only, needs no key, and makes no model call."
     ] },
-    { "id": "s6", "min": 18, "lines": [
+    { "id": "s6", "min": 16, "lines": [
       "Want a second reader? Plug in a language model.",
       "By default it talks to Ollama on your own machine, so your files never leave it.",
-      "Here, a local model catches a skill file that quietly asks to copy your S S H folder. In seconds.",
-      "Or point it at any OpenAI-compatible endpoint. It asks before sending anything off the machine."
+      "Here, a local model catches a skill that quietly copies your S S H folder. In seconds.",
+      "Or use any OpenAI-compatible endpoint. It asks before sending anything off the machine."
     ] },
-    { "id": "s7", "min": 14, "lines": [
+    { "id": "s7", "min": 11, "lines": [
       "And all of it runs locally.",
       "The command line, the web page, even the model.",
       "No server, no account, no telemetry.",
-      "Nothing is uploaded unless you opt in, and the tool tells you exactly what it sends first."
+      "Nothing is uploaded unless you opt in, and it tells you what it sends first."
     ] },
-    { "id": "s8", "min": 10, "lines": [
+    { "id": "s8", "min": 9, "lines": [
       "In your pipeline, the GitHub Action fails the pull request, not production.",
       "Reports for GitLab, Jenkins, Azure, and CircleCI are built in."
     ] },
-    { "id": "s9", "min": 14, "lines": [
+    { "id": "s9", "min": 12, "lines": [
       "Know what your agents can do, before they do it.",
       "Try it now. N P X agent govern. Or install it, and type A P C.",
       "Free, open source, at agent govern dot org."

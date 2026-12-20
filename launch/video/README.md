@@ -1,12 +1,16 @@
 # Launch video
 
-`video.html` is a 2 minute, 1920x1080 animation with narration, music and sound
+`video.html` is a 105 second, 1920x1080 animation with narration, music and sound
 effects. Everything is driven by one timeline (`window.seek(t)`), so it renders
 the same every time. The script is `narration.json`; scene lengths follow the
 spoken lines.
 
-- `audio.py narrate` speaks each line with Piper and writes the timeline.
-- `audio.py mix` builds the music bed, ducks it under the voice and adds effects.
+- `audio.py narrate` speaks each line with Piper, polishes the voice (EQ,
+  compressor, limiter) and writes the timeline and the caption text.
+- `audio.py mix` builds the music bed (a pulse from the first reveal, a fuller
+  groove near the end), ducks it under the voice, and adds a light room, risers
+  and effects.
+- Captions are burned in from the narration, so the video reads without sound.
 - `render.mjs` runs both, captures every frame with Chrome and encodes
   `site/media/agentgovern-demo.mp4` with ffmpeg.
 

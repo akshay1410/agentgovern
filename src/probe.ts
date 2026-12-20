@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process';
 import { HIDDEN } from './core/rules/exposure';
 import { RISKY_TOOL } from './core/rules/approval';
-import { isReference, looksLikeSecret } from './core/secrets';
+import { isReference, looksLikeSecret, urlHasPassword } from './core/secrets';
 import type { ServerEntry } from './core/types';
 
 /**
@@ -72,18 +72,27 @@ function stdioRpc(server: ServerEntry, cwd: string): Rpc {
   const child = spawn(server.command ?? '', server.args, {
     cwd,
     env: probeEnv(server),
-    stdio: ['pipe', 'pipe', 'ignore'],
+    stdio: ['pipe', 'pipe', 'pipe'],
     shell: false,
   });
   const pending = new Map<number, { resolve: (v: unknown) => void; reject: (e: Error) => void }>();
   let id = 0;
   let buffer = '';
+  let errText = '';
+  child.stderr.setEncoding('utf8');
+  child.stderr.on('data', (chunk: string) => {
+    errText = (errText + chunk).slice(-2000);
+  });
+  const lastError = (): string => {
+    const line = errText.split('\n').map((l) => l.trim()).filter(Boolean).pop() ?? '';
+    return line ? ` It said: ${line.slice(0, 200)}` : '';
+  };
   const failAll = (e: Error): void => {
     for (const p of pending.values()) p.reject(e);
     pending.clear();
   };
   child.on('error', (e) => failAll(new Error(`could not start: ${e.message}`)));
-  child.on('exit', (code) => failAll(new Error(`the process exited (code ${code ?? 'none'}) before answering; run the command by hand to see its error`)));
+  child.on('exit', (code) => failAll(new Error(`the process exited (code ${code ?? 'none'}) before answering.${lastError() || ' Run the command by hand to see its error.'}`)));
   child.stdout.setEncoding('utf8');
   child.stdout.on('data', (chunk: string) => {
     buffer += chunk;
@@ -260,6 +269,7 @@ export async function probeServer(file: string, server: ServerEntry, opts: { cwd
 }
 
 const maskArg = (a: string): string => {
+  if (urlHasPassword(a)) return a.replace(/:\/\/([^\s/@:]*):[^\s/@]+@/, '://$1:<hidden>@');
   const m = /^(--?[\w-]+)=([\s\S]*)$/.exec(a);
   return m && looksLikeSecret(m[1] ?? '', m[2] ?? '') ? `${m[1]}=<hidden>` : a;
 };

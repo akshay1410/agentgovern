@@ -2,6 +2,12 @@
 
 All notable changes. The project is pre-1.0, so rules and output may change between 0.x releases. Dates are all 2026-12-18 up to 0.9.1, because the first nine versions were published on the first day.
 
+## 0.9.12
+
+- A password inside a connection string (for example `postgresql://user:pw@host/db`) in a server's arguments or environment is now flagged by APC-ID-001. It was missed before. `probe` also hides that password when it shows the command.
+- `probe` now shows the last line the server wrote to its error output when it exits before answering, so the cause is visible.
+- Demo video: captions, a tighter script, and a richer voice and music mix.
+
 ## 0.9.10
 
 - The command is called `agentgovern` everywhere: in help, messages, hints and docs. `apc` still exists as a short name for the same program, but nothing tells you to type it any more, because it is not there when you run with `npx`.

@@ -80,3 +80,19 @@ describe('inlineCredentialLocations', () => {
     ).toEqual([]);
   });
 });
+
+describe('passwords inside URLs', () => {
+  it('flags a connection string in args or env', () => {
+    expect(
+      inlineCredentialLocations(server({ args: ['mcp-server-postgres', 'postgresql://app:s3cretpw@db.internal/prod'] })),
+    ).toEqual(['argument (URL with password)']);
+    expect(
+      inlineCredentialLocations(server({ env: { DATABASE_URL: 'mysql://root:hunter22@db/app' } })),
+    ).toEqual(['env DATABASE_URL']);
+  });
+
+  it('ignores URLs without a password, or with a variable', () => {
+    expect(inlineCredentialLocations(server({ args: ['postgresql://app@db/prod', 'https://example.com/a:b@c'] }))).toEqual([]);
+    expect(inlineCredentialLocations(server({ env: { DATABASE_URL: 'postgres://app:${DB_PASSWORD}@db/prod' } }))).toEqual([]);
+  });
+});

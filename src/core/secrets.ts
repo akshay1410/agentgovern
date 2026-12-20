@@ -38,6 +38,13 @@ export function isSecretKey(key: string): boolean {
   return SECRET_KEY.test(key) && !NON_SECRET_SUFFIX.test(key);
 }
 
+/** True when a value is a URL carrying a password, such as postgres://user:pw@host/db. */
+export function urlHasPassword(value: string): boolean {
+  const m = /^[a-z][a-z0-9+.-]*:\/\/[^\s/@:]*:([^\s/@]+)@/i.exec(value.trim());
+  const pw = m?.[1];
+  return pw !== undefined && !isReference(pw) && !PLACEHOLDER.test(pw);
+}
+
 /**
  * Describes where a server config holds a credential written in the file.
  * Returns locations only. The secret values are never returned.
@@ -46,7 +53,7 @@ export function inlineCredentialLocations(server: ServerEntry): string[] {
   const found = new Set<string>();
 
   for (const [key, value] of Object.entries(server.env)) {
-    if (looksLikeSecret(key, value)) found.add(`env ${key}`);
+    if (looksLikeSecret(key, value) || urlHasPassword(value)) found.add(`env ${key}`);
   }
   for (const [key, value] of Object.entries(server.headers)) {
     if (looksLikeSecret(key, value)) found.add(`header ${key}`);
@@ -54,6 +61,10 @@ export function inlineCredentialLocations(server: ServerEntry): string[] {
 
   const args = server.args;
   args.forEach((arg, i) => {
+    if (urlHasPassword(arg) || urlHasPassword(arg.replace(/^--?[\w-]+=/, ''))) {
+      found.add('argument (URL with password)');
+      return;
+    }
     let m = /^--?([\w-]+)=(.*)$/.exec(arg);
     if (m && looksLikeSecret(m[1] as string, m[2] as string)) {
       found.add(`argument --${m[1]}`);

@@ -68,20 +68,20 @@ agentgovern rules | explain <id> | init [--ci] | redact [file] | token <file|-> 
 GitHub Action (runs the npm package on the runner, nothing is sent anywhere):
 
 ```yaml
-- uses: akshay1410/agentgovern@v0.9.12
+- uses: akshay1410/agentgovern@v0.9.13
   with:
     fail-on: high
     upload-sarif: true
 ```
 
-The `version` input picks which npm release runs (default `0.9.12`).
+The `version` input picks which npm release runs (default `0.9.13`).
 
 pre-commit (checks only the agent config, skill and instruction files in the commit; needs Node 20 or later):
 
 ```yaml
 repos:
   - repo: https://github.com/akshay1410/agentgovern
-    rev: v0.9.12
+    rev: v0.9.13
     hooks:
       - id: agentgovern
 ```
@@ -109,10 +109,10 @@ Web version, locally: `npx agentgovern serve` opens it at `http://localhost:8080
 The command line, the CI action and the web page use no model unless you pass `--judge`. `agentgovern mcp` serves the same checks to an MCP client (VS Code Copilot, Claude, Cursor) so you can ask in chat. In this assistant mode the tool never calls a model, holds no key and makes no network request; it is read-only and reads files only inside the folder it starts in or at a known client config path. Answers are short by default (about 300 tokens for a two-server config), capped at 25 findings, and a clean result is never called safe.
 
 ```json
-{ "servers": { "agentgovern": { "type": "stdio", "command": "npx", "args": ["-y", "agentgovern@0.9.12", "mcp"] } } }
+{ "servers": { "agentgovern": { "type": "stdio", "command": "npx", "args": ["-y", "agentgovern@0.9.13", "mcp"] } } }
 ```
 
-That is `.vscode/mcp.json`; use `mcpServers` for Claude Desktop and Cursor, or `claude mcp add agentgovern -- npx -y agentgovern@0.9.12 mcp` for Claude Code. Tools: `check_config`, `review_instructions` (lists the lines in a skill or rules file that look like an override, a hidden action, a skipped approval or data sent out, then questions only you can judge), `explain_rule`, `redact_config`. There is no token tool, because pasting a token into a chat sends it to the model provider. More on the [Use with AI](https://agentgovern.org/use/#ai) page.
+That is `.vscode/mcp.json`; use `mcpServers` for Claude Desktop and Cursor, or `claude mcp add agentgovern -- npx -y agentgovern@0.9.13 mcp` for Claude Code. Tools: `check_config`, `review_instructions` (lists the lines in a skill or rules file that look like an override, a hidden action, a skipped approval or data sent out, then questions only you can judge), `explain_rule`, `redact_config`. There is no token tool, because pasting a token into a chat sends it to the model provider. More on the [Use with AI](https://agentgovern.org/use/#ai) page.
 
 ## How it compares
 
@@ -163,7 +163,7 @@ The fifth control, evidence (what is recorded for each action), cannot be judged
 
 ## Limits
 
-These are indicators from the config file. The tool cannot see what a server does at runtime, and the server list it uses to describe capabilities (`data/servers.json`) is a small seed. A clean result does not mean a setup is safe.
+These are indicators from the config file. The tool cannot see what a server does at runtime, and the server list it uses to describe capabilities (`data/servers.json`) covers about 60 common servers, so others are reported as not recognised. A clean result does not mean a setup is safe.
 
 ## Develop
 

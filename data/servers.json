@@ -83,7 +83,10 @@
         "server-puppeteer",
         "@playwright/mcp",
         "playwright-mcp",
-        "puppeteer-mcp"
+        "puppeteer-mcp",
+        "chrome-devtools-mcp",
+        "@browsermcp/mcp",
+        "@browserbasehq/mcp"
       ],
       "classes": [
         "untrusted-content",
@@ -398,6 +401,503 @@
       "classes": [],
       "can": [
         "read the config and instruction files you ask it to check, and report findings"
+      ]
+    },
+    {
+      "id": "mysql",
+      "label": "MySQL",
+      "match": [
+        "mysql_mcp_server",
+        "mcp-server-mysql"
+      ],
+      "classes": [
+        "private-data"
+      ],
+      "can": [
+        "run queries against the database it is given, and change data if the account allows it"
+      ]
+    },
+    {
+      "id": "mongodb",
+      "label": "MongoDB",
+      "match": [
+        "mongodb-mcp-server"
+      ],
+      "classes": [
+        "private-data"
+      ],
+      "can": [
+        "read and change collections in the database it is given, depending on the account"
+      ]
+    },
+    {
+      "id": "redis",
+      "label": "Redis",
+      "match": [
+        "mcp-redis",
+        "redis-mcp"
+      ],
+      "classes": [
+        "private-data"
+      ],
+      "can": [
+        "read and change keys in the Redis instance it is given"
+      ]
+    },
+    {
+      "id": "neon",
+      "label": "Neon",
+      "match": [
+        "mcp.neon.tech",
+        "mcp-server-neon"
+      ],
+      "classes": [
+        "private-data"
+      ],
+      "can": [
+        "read and change Neon projects and databases, depending on the key"
+      ]
+    },
+    {
+      "id": "snowflake",
+      "label": "Snowflake",
+      "match": [
+        "snowflake-labs-mcp",
+        "mcp-snowflake"
+      ],
+      "classes": [
+        "private-data"
+      ],
+      "can": [
+        "run queries against the warehouse, depending on the role in use"
+      ]
+    },
+    {
+      "id": "bigquery",
+      "label": "BigQuery",
+      "match": [
+        "mcp-server-bigquery"
+      ],
+      "classes": [
+        "private-data"
+      ],
+      "can": [
+        "run queries against your BigQuery datasets"
+      ]
+    },
+    {
+      "id": "elasticsearch",
+      "label": "Elasticsearch",
+      "match": [
+        "elasticsearch-mcp",
+        "mcp-server-elasticsearch"
+      ],
+      "classes": [
+        "private-data"
+      ],
+      "can": [
+        "search and read indices in the cluster it is given"
+      ]
+    },
+    {
+      "id": "azure",
+      "label": "Azure",
+      "match": [
+        "@azure/mcp",
+        "azure-mcp"
+      ],
+      "classes": [
+        "private-data"
+      ],
+      "can": [
+        "read and change Azure resources, depending on the account signed in"
+      ]
+    },
+    {
+      "id": "gcloud",
+      "label": "Google Cloud",
+      "match": [
+        "gcloud-mcp"
+      ],
+      "classes": [
+        "private-data"
+      ],
+      "can": [
+        "read and change Google Cloud resources, depending on the account signed in"
+      ]
+    },
+    {
+      "id": "terraform",
+      "label": "Terraform",
+      "match": [
+        "terraform-mcp-server"
+      ],
+      "classes": [
+        "private-data",
+        "untrusted-content"
+      ],
+      "can": [
+        "read provider and module documentation and workspace data",
+        "plan and change infrastructure, depending on the token"
+      ]
+    },
+    {
+      "id": "docker",
+      "label": "Docker",
+      "match": [
+        "mcp-server-docker"
+      ],
+      "classes": [
+        "private-data"
+      ],
+      "can": [
+        "list, start and stop containers and images on this machine"
+      ]
+    },
+    {
+      "id": "vercel",
+      "label": "Vercel",
+      "match": [
+        "mcp.vercel.com"
+      ],
+      "classes": [
+        "private-data"
+      ],
+      "can": [
+        "read projects and deployments, and change them, depending on the account"
+      ]
+    },
+    {
+      "id": "figma",
+      "label": "Figma",
+      "match": [
+        "figma-developer-mcp",
+        "mcp.figma.com"
+      ],
+      "classes": [
+        "private-data",
+        "untrusted-content"
+      ],
+      "can": [
+        "read design files, including text written by other people"
+      ]
+    },
+    {
+      "id": "asana",
+      "label": "Asana",
+      "match": [
+        "mcp.asana.com",
+        "asana-mcp"
+      ],
+      "classes": [
+        "private-data",
+        "untrusted-content"
+      ],
+      "can": [
+        "read tasks and projects, some written by other people",
+        "create and edit tasks"
+      ]
+    },
+    {
+      "id": "airtable",
+      "label": "Airtable",
+      "match": [
+        "airtable-mcp"
+      ],
+      "classes": [
+        "private-data",
+        "untrusted-content"
+      ],
+      "can": [
+        "read and edit records in the bases the token can reach"
+      ]
+    },
+    {
+      "id": "paypal",
+      "label": "PayPal",
+      "match": [
+        "mcp.paypal.com",
+        "@paypal/mcp"
+      ],
+      "classes": [
+        "private-data"
+      ],
+      "can": [
+        "read transactions and invoices",
+        "create orders, invoices and refunds, depending on the key"
+      ]
+    },
+    {
+      "id": "square",
+      "label": "Square",
+      "match": [
+        "mcp.squareup.com"
+      ],
+      "classes": [
+        "private-data"
+      ],
+      "can": [
+        "read orders, customers and payments",
+        "make changes, depending on the token"
+      ]
+    },
+    {
+      "id": "grafana",
+      "label": "Grafana",
+      "match": [
+        "mcp-grafana"
+      ],
+      "classes": [
+        "private-data",
+        "untrusted-content"
+      ],
+      "can": [
+        "read dashboards, logs and alerts, which can contain text from outside users"
+      ]
+    },
+    {
+      "id": "datadog",
+      "label": "Datadog",
+      "match": [
+        "mcp.datadoghq.com"
+      ],
+      "classes": [
+        "private-data",
+        "untrusted-content"
+      ],
+      "can": [
+        "read logs, metrics and incidents, which can contain text from outside users"
+      ]
+    },
+    {
+      "id": "pagerduty",
+      "label": "PagerDuty",
+      "match": [
+        "pagerduty-mcp",
+        "mcp.pagerduty.com"
+      ],
+      "classes": [
+        "private-data",
+        "untrusted-content"
+      ],
+      "can": [
+        "read incidents and on-call data",
+        "create and change incidents, depending on the key"
+      ]
+    },
+    {
+      "id": "sonarqube",
+      "label": "SonarQube",
+      "match": [
+        "sonarqube-mcp"
+      ],
+      "classes": [
+        "private-data"
+      ],
+      "can": [
+        "read code quality issues and project data"
+      ]
+    },
+    {
+      "id": "postman",
+      "label": "Postman",
+      "match": [
+        "postman-mcp",
+        "mcp.postman.com"
+      ],
+      "classes": [
+        "private-data",
+        "outbound"
+      ],
+      "can": [
+        "read collections and environments (which can hold secrets)",
+        "send requests to other services"
+      ]
+    },
+    {
+      "id": "exa",
+      "label": "Exa search",
+      "match": [
+        "exa-mcp-server",
+        "mcp.exa.ai"
+      ],
+      "classes": [
+        "untrusted-content"
+      ],
+      "can": [
+        "search the web and read the results"
+      ]
+    },
+    {
+      "id": "tavily",
+      "label": "Tavily search",
+      "match": [
+        "tavily-mcp",
+        "mcp.tavily.com"
+      ],
+      "classes": [
+        "untrusted-content"
+      ],
+      "can": [
+        "search the web and read the results"
+      ]
+    },
+    {
+      "id": "perplexity",
+      "label": "Perplexity",
+      "match": [
+        "server-perplexity-ask",
+        "perplexity-mcp"
+      ],
+      "classes": [
+        "untrusted-content"
+      ],
+      "can": [
+        "ask a web-connected model, whose answers can repeat text from outside"
+      ]
+    },
+    {
+      "id": "firecrawl",
+      "label": "Firecrawl",
+      "match": [
+        "firecrawl-mcp",
+        "mcp.firecrawl.dev"
+      ],
+      "classes": [
+        "untrusted-content",
+        "outbound"
+      ],
+      "can": [
+        "fetch and crawl any web page, including addresses the model builds itself"
+      ]
+    },
+    {
+      "id": "google-maps",
+      "label": "Google Maps",
+      "match": [
+        "server-google-maps"
+      ],
+      "classes": [
+        "untrusted-content"
+      ],
+      "can": [
+        "look up places, routes and addresses"
+      ]
+    },
+    {
+      "id": "deepwiki",
+      "label": "DeepWiki",
+      "match": [
+        "mcp.deepwiki.com",
+        "deepwiki-mcp"
+      ],
+      "classes": [
+        "untrusted-content"
+      ],
+      "can": [
+        "read generated documentation about public repositories"
+      ]
+    },
+    {
+      "id": "huggingface",
+      "label": "Hugging Face",
+      "match": [
+        "hf.co/mcp",
+        "huggingface-mcp"
+      ],
+      "classes": [
+        "private-data",
+        "untrusted-content"
+      ],
+      "can": [
+        "search models, datasets and papers, and use your account, depending on the token"
+      ]
+    },
+    {
+      "id": "discord",
+      "label": "Discord",
+      "match": [
+        "mcp-discord",
+        "discord-mcp"
+      ],
+      "classes": [
+        "private-data",
+        "untrusted-content",
+        "outbound"
+      ],
+      "can": [
+        "read channels and messages",
+        "post messages"
+      ]
+    },
+    {
+      "id": "whatsapp",
+      "label": "WhatsApp",
+      "match": [
+        "whatsapp-mcp"
+      ],
+      "classes": [
+        "private-data",
+        "untrusted-content",
+        "outbound"
+      ],
+      "can": [
+        "read your chats and contacts",
+        "send messages as you"
+      ]
+    },
+    {
+      "id": "obsidian",
+      "label": "Obsidian",
+      "match": [
+        "mcp-obsidian",
+        "obsidian-mcp"
+      ],
+      "classes": [
+        "private-data"
+      ],
+      "can": [
+        "read and edit notes in your vault"
+      ]
+    },
+    {
+      "id": "zapier",
+      "label": "Zapier",
+      "match": [
+        "mcp.zapier.com"
+      ],
+      "classes": [
+        "private-data",
+        "outbound"
+      ],
+      "can": [
+        "run the actions you connected to Zapier, in any app you linked"
+      ]
+    },
+    {
+      "id": "n8n",
+      "label": "n8n",
+      "match": [
+        "n8n-mcp",
+        "n8n-mcp-server"
+      ],
+      "classes": [
+        "private-data",
+        "outbound"
+      ],
+      "can": [
+        "read and run workflows, which can reach any service they are connected to"
+      ]
+    },
+    {
+      "id": "everything",
+      "label": "Everything (test server)",
+      "match": [
+        "server-everything"
+      ],
+      "classes": [],
+      "can": [
+        "the reference test server: sample tools and no outside access"
       ]
     }
   ]

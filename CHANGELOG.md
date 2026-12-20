@@ -2,6 +2,11 @@
 
 All notable changes. The project is pre-1.0, so rules and output may change between 0.x releases. Dates are all 2026-12-18 up to 0.9.1, because the first nine versions were published on the first day.
 
+## 0.9.13
+
+- The server list now describes about 60 common servers (databases, clouds, search, chat, design, monitoring and automation tools), up from 27, so fewer read "Not recognised". Each entry's patterns are tested.
+- The demo video is 4 MB instead of 10 MB, with the same picture and sound.
+
 ## 0.9.12
 
 - A password inside a connection string (for example `postgresql://user:pw@host/db`) in a server's arguments or environment is now flagged by APC-ID-001. It was missed before. `probe` also hides that password when it shows the command.

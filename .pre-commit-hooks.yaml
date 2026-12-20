@@ -2,7 +2,7 @@
 #
 #   repos:
 #     - repo: https://github.com/akshay1410/agentgovern
-#       rev: v0.9.12
+#       rev: v0.9.13
 #       hooks:
 #         - id: agentgovern
 #
@@ -12,7 +12,7 @@
 - id: agentgovern
   name: AgentGovern
   description: Check MCP and agent configs, skills and instruction files for identity, authorisation, approval and containment problems.
-  entry: npx --yes agentgovern@0.9.12 --fail-on high --no-color
+  entry: npx --yes agentgovern@0.9.13 --fail-on high --no-color
   language: system
   pass_filenames: true
   files: '(?i)(^|/)(\.mcp\.json|mcp\.json|mcp_config\.json|opencode\.jsonc?|\.cursor/mcp\.json|\.vscode/(mcp|settings)\.json|\.claude/settings(\.local)?\.json|\.gemini/settings\.json|\.codex/config\.toml|\.(kiro/settings|amazonq|roo)/mcp\.json|skill\.md|agents\.md|claude(\.local)?\.md|gemini\.md|copilot-instructions\.md|\.cursorrules|\.windsurfrules|\.clinerules)$|(^|/)\.(cursor|windsurf|roo|kiro|amazonq|continue)/(rules|steering)/.+\.(md|mdc|txt)$|(^|/)\.(claude|codex|gemini|opencode)/(commands|prompts|agents)/.+\.md$|(^|/)\.github/(prompts|instructions|agents)/.+\.md$'

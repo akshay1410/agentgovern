@@ -181,7 +181,7 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
     <span class="tk-key">runs-on</span>: <span class="tk-str">ubuntu-latest</span>
     <span class="tk-key">steps</span>:
       - <span class="tk-key">uses</span>: <span class="tk-str">actions/checkout@v4</span>
-      - <span class="tk-key">uses</span>: <span class="tk-str">akshay1410/agentgovern@v0.9.12</span>
+      - <span class="tk-key">uses</span>: <span class="tk-str">akshay1410/agentgovern@v0.9.13</span>
         <span class="tk-key">with</span>:
           <span class="tk-key">fail-on</span>: <span class="tk-str">high</span>
           <span class="tk-key">upload-sarif</span>: <span class="tk-str">true</span></code></pre></div>
@@ -205,9 +205,9 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
 <div class="codeblock" data-lang="yaml"><div class="codeblock-bar"><span class="codeblock-label"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 4C6.5 4 6 5 6 6.5v2C6 10 5 11.5 3.5 12 5 12.5 6 14 6 15.5v2C6 19 6.5 20 8.5 20"/><path d="M15.5 4c2 0 2.5 1 2.5 2.5v2c0 1.5 1 3 2.5 3.5-1.5.5-2.5 2-2.5 3.5v2c0 1.5-.5 2.5-2.5 2.5"/></svg>.gitlab-ci.yml</span><button class="copy" type="button" data-copy aria-label="Copy this code"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 8.5h11v11h-11z"/><path d="M5 15.5V4.5h11"/></svg><span class="copy-label">Copy</span></button></div><pre><code><span class="tk-key">agent-config-check</span>:
   <span class="tk-key">image</span>: <span class="tk-str">node:22-alpine</span>
   <span class="tk-key">script</span>:
-    - npx --yes agentgovern@0.9.12 . --format gitlab &gt; gl-code-quality-report.json || true
-    - npx --yes agentgovern@0.9.12 . --format junit &gt; agentgovern-junit.xml || true
-    - npx --yes agentgovern@0.9.12 . --fail-on high
+    - npx --yes agentgovern@0.9.13 . --format gitlab &gt; gl-code-quality-report.json || true
+    - npx --yes agentgovern@0.9.13 . --format junit &gt; agentgovern-junit.xml || true
+    - npx --yes agentgovern@0.9.13 . --fail-on high
   <span class="tk-key">artifacts</span>:
     <span class="tk-key">when</span>: <span class="tk-str">always</span>
     <span class="tk-key">reports</span>:
@@ -220,8 +220,8 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
   stages {
     stage('Agent config check') {
       steps {
-        sh 'npx --yes agentgovern@0.9.12 . --format junit &gt; agentgovern-junit.xml || true'
-        sh 'npx --yes agentgovern@0.9.12 . --fail-on high'
+        sh 'npx --yes agentgovern@0.9.13 . --format junit &gt; agentgovern-junit.xml || true'
+        sh 'npx --yes agentgovern@0.9.13 . --fail-on high'
       }
     }
   }
@@ -232,9 +232,9 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
   </div>
   <div data-label="Azure Pipelines">
 <div class="codeblock" data-lang="yaml"><div class="codeblock-bar"><span class="codeblock-label"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 4C6.5 4 6 5 6 6.5v2C6 10 5 11.5 3.5 12 5 12.5 6 14 6 15.5v2C6 19 6.5 20 8.5 20"/><path d="M15.5 4c2 0 2.5 1 2.5 2.5v2c0 1.5 1 3 2.5 3.5-1.5.5-2.5 2-2.5 3.5v2c0 1.5-.5 2.5-2.5 2.5"/></svg>azure-pipelines.yml</span><button class="copy" type="button" data-copy aria-label="Copy this code"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 8.5h11v11h-11z"/><path d="M5 15.5V4.5h11"/></svg><span class="copy-label">Copy</span></button></div><pre><code><span class="tk-key">steps</span>:
-  - <span class="tk-key">script</span>: <span class="tk-str">npx --yes agentgovern@0.9.12 . --format junit &gt; agentgovern-junit.xml || true</span>
+  - <span class="tk-key">script</span>: <span class="tk-str">npx --yes agentgovern@0.9.13 . --format junit &gt; agentgovern-junit.xml || true</span>
     <span class="tk-key">displayName</span>: <span class="tk-str">Write the report</span>
-  - <span class="tk-key">script</span>: <span class="tk-str">npx --yes agentgovern@0.9.12 . --fail-on high</span>
+  - <span class="tk-key">script</span>: <span class="tk-str">npx --yes agentgovern@0.9.13 . --fail-on high</span>
     <span class="tk-key">displayName</span>: <span class="tk-str">Agent config check</span>
   - <span class="tk-key">task</span>: <span class="tk-str">PublishTestResults@2</span>
     <span class="tk-key">condition</span>: <span class="tk-str">succeededOrFailed()</span>
@@ -247,8 +247,8 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
 <span class="tk-key">phases</span>:
   <span class="tk-key">build</span>:
     <span class="tk-key">commands</span>:
-      - npx --yes agentgovern@0.9.12 . --format junit &gt; agentgovern-junit.xml || true
-      - npx --yes agentgovern@0.9.12 . --fail-on high
+      - npx --yes agentgovern@0.9.13 . --format junit &gt; agentgovern-junit.xml || true
+      - npx --yes agentgovern@0.9.13 . --fail-on high
 <span class="tk-key">reports</span>:
   <span class="tk-key">agentgovern</span>:
     <span class="tk-key">files</span>:
@@ -263,10 +263,10 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
       - <span class="tk-key">image</span>: <span class="tk-str">cimg/node:22.12</span>
     <span class="tk-key">steps</span>:
       - checkout
-      - <span class="tk-key">run</span>: <span class="tk-str">npx --yes agentgovern@0.9.12 . --format junit &gt; agentgovern-junit.xml || true</span>
+      - <span class="tk-key">run</span>: <span class="tk-str">npx --yes agentgovern@0.9.13 . --format junit &gt; agentgovern-junit.xml || true</span>
       - <span class="tk-key">store_test_results</span>:
           <span class="tk-key">path</span>: <span class="tk-str">agentgovern-junit.xml</span>
-      - <span class="tk-key">run</span>: <span class="tk-str">npx --yes agentgovern@0.9.12 . --fail-on high</span>
+      - <span class="tk-key">run</span>: <span class="tk-str">npx --yes agentgovern@0.9.13 . --fail-on high</span>
 <span class="tk-key">workflows</span>:
   <span class="tk-key">check</span>:
     <span class="tk-key">jobs</span>: <span class="tk-str">[agent-config-check]</span></code></pre></div>
@@ -281,7 +281,7 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
 <p>The repository ships a hook. It checks only the MCP, agent, skill and instruction files in the commit, runs the npm package pinned to the same version as <code>rev</code>, and needs Node 20 or later on the path.</p>
 <div class="codeblock" data-lang="yaml"><div class="codeblock-bar"><span class="codeblock-label"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 4C6.5 4 6 5 6 6.5v2C6 10 5 11.5 3.5 12 5 12.5 6 14 6 15.5v2C6 19 6.5 20 8.5 20"/><path d="M15.5 4c2 0 2.5 1 2.5 2.5v2c0 1.5 1 3 2.5 3.5-1.5.5-2.5 2-2.5 3.5v2c0 1.5-.5 2.5-2.5 2.5"/></svg>.pre-commit-config.yaml</span><button class="copy" type="button" data-copy aria-label="Copy this code"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 8.5h11v11h-11z"/><path d="M5 15.5V4.5h11"/></svg><span class="copy-label">Copy</span></button></div><pre><code><span class="tk-key">repos</span>:
   - <span class="tk-key">repo</span>: <span class="tk-str">https://github.com/akshay1410/agentgovern</span>
-    <span class="tk-key">rev</span>: <span class="tk-str">v0.9.12</span>
+    <span class="tk-key">rev</span>: <span class="tk-str">v0.9.13</span>
     <span class="tk-key">hooks</span>:
       - <span class="tk-key">id</span>: <span class="tk-str">agentgovern</span></code></pre></div>
 <p>To scan the whole project on every commit instead, use a local hook:</p>
@@ -290,7 +290,7 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
     <span class="tk-key">hooks</span>:
       - <span class="tk-key">id</span>: <span class="tk-str">agentgovern</span>
         <span class="tk-key">name</span>: <span class="tk-str">Agent config check</span>
-        <span class="tk-key">entry</span>: <span class="tk-str">npx --yes agentgovern@0.9.12 . --fail-on high</span>
+        <span class="tk-key">entry</span>: <span class="tk-str">npx --yes agentgovern@0.9.13 . --fail-on high</span>
         <span class="tk-key">language</span>: <span class="tk-str">system</span>
         <span class="tk-key">pass_filenames</span>: <span class="tk-str">false</span>
         <span class="tk-key">files</span>: <span class="tk-str">(^|/)(mcp\.json|settings\.json)$</span></code></pre></div>
@@ -334,14 +334,14 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
     <span class="tk-key">"agentgovern"</span>: {
       <span class="tk-key">"type"</span>: <span class="tk-str">"stdio"</span>,
       <span class="tk-key">"command"</span>: <span class="tk-str">"npx"</span>,
-      <span class="tk-key">"args"</span>: [<span class="tk-str">"-y"</span>, <span class="tk-str">"agentgovern@0.9.12"</span>, <span class="tk-str">"mcp"</span>]
+      <span class="tk-key">"args"</span>: [<span class="tk-str">"-y"</span>, <span class="tk-str">"agentgovern@0.9.13"</span>, <span class="tk-str">"mcp"</span>]
     }
   }
 }</code></pre></div>
 <p>Open Copilot Chat in agent mode, then ask: <em>Check my MCP setup with agentgovern.</em></p>
   </div>
   <div data-label="Claude Code">
-<div class="codeblock" data-lang="bash"><div class="codeblock-bar"><span class="codeblock-label"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3.5 5h17v14h-17z"/><path d="M7 10l3 2.5L7 15"/><path d="M12.5 15h4.5"/></svg>Terminal</span><button class="copy" type="button" data-copy aria-label="Copy this code"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 8.5h11v11h-11z"/><path d="M5 15.5V4.5h11"/></svg><span class="copy-label">Copy</span></button></div><pre><code><span class="tk-cmd">claude</span> mcp add agentgovern -- npx <span class="tk-flag">-y</span> agentgovern@0.9.12 mcp</code></pre></div>
+<div class="codeblock" data-lang="bash"><div class="codeblock-bar"><span class="codeblock-label"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3.5 5h17v14h-17z"/><path d="M7 10l3 2.5L7 15"/><path d="M12.5 15h4.5"/></svg>Terminal</span><button class="copy" type="button" data-copy aria-label="Copy this code"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 8.5h11v11h-11z"/><path d="M5 15.5V4.5h11"/></svg><span class="copy-label">Copy</span></button></div><pre><code><span class="tk-cmd">claude</span> mcp add agentgovern -- npx <span class="tk-flag">-y</span> agentgovern@0.9.13 mcp</code></pre></div>
 <p>Then ask: <em>Check my MCP setup.</em></p>
   </div>
   <div data-label="Claude Desktop or Cursor">
@@ -350,14 +350,14 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
   <span class="tk-key">"mcpServers"</span>: {
     <span class="tk-key">"agentgovern"</span>: {
       <span class="tk-key">"command"</span>: <span class="tk-str">"npx"</span>,
-      <span class="tk-key">"args"</span>: [<span class="tk-str">"-y"</span>, <span class="tk-str">"agentgovern@0.9.12"</span>, <span class="tk-str">"mcp"</span>]
+      <span class="tk-key">"args"</span>: [<span class="tk-str">"-y"</span>, <span class="tk-str">"agentgovern@0.9.13"</span>, <span class="tk-str">"mcp"</span>]
     }
   }
 }</code></pre></div>
 <p>Restart the app. Some clients start the server outside your project, so name the folder or paste the config in your question.</p>
   </div>
 </div>
-<p>Any other client that can start an MCP server over standard input and output works the same way: the command is <code>npx -y agentgovern@0.9.12 mcp</code>.</p>
+<p>Any other client that can start an MCP server over standard input and output works the same way: the command is <code>npx -y agentgovern@0.9.13 mcp</code>.</p>
 
 <h2>What the assistant can call</h2>
 <table class="plain">

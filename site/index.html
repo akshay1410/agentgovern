@@ -267,7 +267,7 @@
 { "servers": { "agentgovern": {
     "type": "stdio",
     "command": "npx",
-    "args": ["-y", "agentgovern@0.9.12", "mcp"] } } }
+    "args": ["-y", "agentgovern@0.9.13", "mcp"] } } }
 
 <span class="p">You</span>      Check my MCP setup with agentgovern.
 <span class="p">Copilot</span>  <span class="c">calls check_config, then summarises:</span>
@@ -303,7 +303,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: akshay1410/agentgovern@v0.9.12
+      - uses: akshay1410/agentgovern@v0.9.13
         with:
           fail-on: high
           upload-sarif: true

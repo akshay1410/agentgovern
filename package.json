@@ -1,6 +1,6 @@
 {
   "name": "agentgovern",
-  "version": "0.9.12",
+  "version": "0.9.13",
   "description": "Find risky MCP and AI agent settings before they bite: secrets in configs, auto-approved tools, broad access, hostile skill files. Local, no account.",
   "license": "Apache-2.0",
   "author": "Akshay Kumar",

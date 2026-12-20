@@ -60,8 +60,8 @@ await browser.close();
 mkdirSync(dirname(out), { recursive: true });
 execFileSync('ffmpeg', [
   '-y', '-framerate', String(FPS), '-i', resolve(frames, 'f%05d.jpg'), '-i', resolve(build, 'audio.wav'),
-  '-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p',
-  '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out,
+  '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '30', '-pix_fmt', 'yuv420p',
+  '-c:a', 'aac', '-b:a', '96k', '-shortest', '-movflags', '+faststart', out,
 ], { stdio: 'inherit' });
 // A poster frame for the web page and social posts: the closing call to action.
 const last = timeline.scenes.s9;

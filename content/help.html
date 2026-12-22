@@ -81,7 +81,7 @@
 
 <details class="qa">
   <summary>Does it upload my config?</summary>
-  <p>No. The web page blocks network requests, and the command line makes none unless you run <code>agentgovern probe</code>, <code>agentgovern packages</code> or <code>--judge</code>. Each is opt-in and asks first. <code>probe</code> asks before it starts or contacts each server in your config. <code>packages</code> sends only package names and versions to the public registries and OSV. <code>--judge</code> sends the text of skill and instruction files, with credential lines removed, to a model you choose. None of them sends your config. You can check the source.</p>
+  <p>No. The web page blocks network requests, and the command line makes none unless you run <code>agentgovern probe</code>, <code>agentgovern packages</code>, <code>agentgovern vet</code> on a GitHub or npm target, or <code>--judge</code>. Each is opt-in and asks first. <code>probe</code> asks before it starts or contacts each server in your config. <code>packages</code> sends only package names and versions to the public registries and OSV. <code>vet github:</code> and <code>vet npm:</code> send only the repository or package name to GitHub or the npm registry and download text files back. <code>--judge</code> sends the text of skill and instruction files, with credential lines removed, to a model you choose. None of them sends your config. You can check the source.</p>
 </details>
 
 <details class="qa">

@@ -58,6 +58,11 @@ agentgovern rules | explain <id> | init [--ci] | redact [file] | token <file|-> 
 - `agentgovern fix`: print the exact change for each finding as `-` and `+` lines (a shorter auto-approve list, an `https` address, an allow rule moved to `ask`). Where the right answer needs your choice, such as a version to pin, it says so. It never edits a file.
 - `agentgovern probe`: opt-in. Lists the tools each MCP server offers and how many tokens their definitions add to the model's context. It shows the command or address and asks before each server (`--yes` approves all; `--server name`, `--timeout`, `--format json` are available). Local commands run as you, with a minimal environment and no secrets from your shell; it only asks for the tool list and never calls a tool or a model. It flags auto-approved tools that look like they change things, auto-approve names the server does not offer, and hidden characters in definitions. Not part of `agentgovern mcp`.
 - `agentgovern packages`: opt-in. Looks up the npm and Python packages your MCP servers launch with (`npx`, `bunx`, `pnpm dlx`, `uvx`, `pipx run`) in public records: known vulnerabilities and reports of malicious packages from [OSV](https://osv.dev), and, from the registry, install scripts, deprecation, withdrawn (yanked) releases and a missing source link. It lists the package names and versions first and asks before it sends them (`--yes` approves; `--fail-on` sets the exit code). It sends nothing else, never installs or runs a package, and shows only short cleaned excerpts of text written by package authors. Most malicious packages are reported only after they were used, so a clean result is not proof.
+- `agentgovern history`: reads the session and history files your agent tools keep on disk (Claude Code, Codex, Gemini CLI, opencode, Aider, shell history) and counts the credentials in them. It reads local files only, prints kinds and counts, never a value, and changes nothing. `--home`, `--path`, `--format json` and `--fail-on` are available. It looks for known token shapes and named secrets, so a clean result is not proof.
+- `agentgovern blast`: works out, from the config alone, what a hijacked agent could reach: where outside text comes in, what private data it could read, how data could leave, and what runs without asking. Prints text, markdown, a Mermaid chart or JSON. It is a worst case, not a test.
+- `agentgovern vet <folder | github:owner/repo | npm:package>`: reads a project or package before you install it: its agent configs and instruction files, its install scripts and a few risky patterns in its scripts. It never installs or runs anything. A folder is read offline. `github:` and `npm:` fetch text files from api.github.com, raw.githubusercontent.com or registry.npmjs.org, send only the names in the request, and ask first (`--yes` approves). It exits 1 on a high finding. A clean result is not proof.
+- `agentgovern harden`: prints strict starter settings for Claude Code and Codex (`--agent claude|codex|all`). `--write` creates the files that do not exist and never overwrites one.
+- `agentgovern badge`: grades the config files A to F, from the findings only, and can write an SVG badge (`-o file.svg`) drawn locally.
 - `--judge`: opt-in. Asks a model you choose (any OpenAI-compatible endpoint; Ollama on this machine by default) to read skill and instruction files and point at lines that look like steering, which fixed wording rules cannot judge (rule `APC-AP-008`). It sends the text of those files with credential lines and hidden characters removed, asks first for any host that is not this machine, only ever adds findings (never above medium, never removing a fixed one), and accepts only a fixed list of categories and a short reason from the model. A file can try to steer the judge, so a flag is a reason to read the line, and a clean answer is no evidence of safety. Set `--judge-model` (or `APC_JUDGE_MODEL`), `--judge-url` (or `APC_JUDGE_URL`) and `APC_JUDGE_API_KEY`. A model that thinks before it answers can return nothing; set `APC_JUDGE_REASONING_EFFORT=none` (or `minimal`, `low`, `medium`, `high`) to control that.
 - `agentgovern lock`, `agentgovern verify`: save hashes of each server's launch command and each permission list to `apc.lock.json`, then exit 1 if any changed, was added or was removed. Stores no values; runs nothing.
 - `--fail-on high`: exit code 1 when a finding is at least that severe, for CI.
@@ -68,20 +73,20 @@ agentgovern rules | explain <id> | init [--ci] | redact [file] | token <file|-> 
 GitHub Action (runs the npm package on the runner, nothing is sent anywhere):
 
 ```yaml
-- uses: akshay1410/agentgovern@v0.9.13
+- uses: akshay1410/agentgovern@v0.10.0
   with:
     fail-on: high
     upload-sarif: true
 ```
 
-The `version` input picks which npm release runs (default `0.9.13`).
+The `version` input picks which npm release runs (default `0.10.0`).
 
 pre-commit (checks only the agent config, skill and instruction files in the commit; needs Node 20 or later):
 
 ```yaml
 repos:
   - repo: https://github.com/akshay1410/agentgovern
-    rev: v0.9.13
+    rev: v0.10.0
     hooks:
       - id: agentgovern
 ```
@@ -109,10 +114,10 @@ Web version, locally: `npx agentgovern serve` opens it at `http://localhost:8080
 The command line, the CI action and the web page use no model unless you pass `--judge`. `agentgovern mcp` serves the same checks to an MCP client (VS Code Copilot, Claude, Cursor) so you can ask in chat. In this assistant mode the tool never calls a model, holds no key and makes no network request; it is read-only and reads files only inside the folder it starts in or at a known client config path. Answers are short by default (about 300 tokens for a two-server config), capped at 25 findings, and a clean result is never called safe.
 
 ```json
-{ "servers": { "agentgovern": { "type": "stdio", "command": "npx", "args": ["-y", "agentgovern@0.9.13", "mcp"] } } }
+{ "servers": { "agentgovern": { "type": "stdio", "command": "npx", "args": ["-y", "agentgovern@0.10.0", "mcp"] } } }
 ```
 
-That is `.vscode/mcp.json`; use `mcpServers` for Claude Desktop and Cursor, or `claude mcp add agentgovern -- npx -y agentgovern@0.9.13 mcp` for Claude Code. Tools: `check_config`, `review_instructions` (lists the lines in a skill or rules file that look like an override, a hidden action, a skipped approval or data sent out, then questions only you can judge), `explain_rule`, `redact_config`. There is no token tool, because pasting a token into a chat sends it to the model provider. More on the [Use with AI](https://agentgovern.org/use/#ai) page.
+That is `.vscode/mcp.json`; use `mcpServers` for Claude Desktop and Cursor, or `claude mcp add agentgovern -- npx -y agentgovern@0.10.0 mcp` for Claude Code. Tools: `check_config`, `review_instructions` (lists the lines in a skill or rules file that look like an override, a hidden action, a skipped approval or data sent out, then questions only you can judge), `explain_rule`, `redact_config`. There is no token tool, because pasting a token into a chat sends it to the model provider. More on the [Use with AI](https://agentgovern.org/use/#ai) page.
 
 ## How it compares
 

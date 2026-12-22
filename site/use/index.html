@@ -181,7 +181,7 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
     <span class="tk-key">runs-on</span>: <span class="tk-str">ubuntu-latest</span>
     <span class="tk-key">steps</span>:
       - <span class="tk-key">uses</span>: <span class="tk-str">actions/checkout@v4</span>
-      - <span class="tk-key">uses</span>: <span class="tk-str">akshay1410/agentgovern@v0.9.13</span>
+      - <span class="tk-key">uses</span>: <span class="tk-str">akshay1410/agentgovern@v0.10.0</span>
         <span class="tk-key">with</span>:
           <span class="tk-key">fail-on</span>: <span class="tk-str">high</span>
           <span class="tk-key">upload-sarif</span>: <span class="tk-str">true</span></code></pre></div>
@@ -205,9 +205,9 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
 <div class="codeblock" data-lang="yaml"><div class="codeblock-bar"><span class="codeblock-label"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 4C6.5 4 6 5 6 6.5v2C6 10 5 11.5 3.5 12 5 12.5 6 14 6 15.5v2C6 19 6.5 20 8.5 20"/><path d="M15.5 4c2 0 2.5 1 2.5 2.5v2c0 1.5 1 3 2.5 3.5-1.5.5-2.5 2-2.5 3.5v2c0 1.5-.5 2.5-2.5 2.5"/></svg>.gitlab-ci.yml</span><button class="copy" type="button" data-copy aria-label="Copy this code"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 8.5h11v11h-11z"/><path d="M5 15.5V4.5h11"/></svg><span class="copy-label">Copy</span></button></div><pre><code><span class="tk-key">agent-config-check</span>:
   <span class="tk-key">image</span>: <span class="tk-str">node:22-alpine</span>
   <span class="tk-key">script</span>:
-    - npx --yes agentgovern@0.9.13 . --format gitlab &gt; gl-code-quality-report.json || true
-    - npx --yes agentgovern@0.9.13 . --format junit &gt; agentgovern-junit.xml || true
-    - npx --yes agentgovern@0.9.13 . --fail-on high
+    - npx --yes agentgovern@0.10.0 . --format gitlab &gt; gl-code-quality-report.json || true
+    - npx --yes agentgovern@0.10.0 . --format junit &gt; agentgovern-junit.xml || true
+    - npx --yes agentgovern@0.10.0 . --fail-on high
   <span class="tk-key">artifacts</span>:
     <span class="tk-key">when</span>: <span class="tk-str">always</span>
     <span class="tk-key">reports</span>:
@@ -220,8 +220,8 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
   stages {
     stage('Agent config check') {
       steps {
-        sh 'npx --yes agentgovern@0.9.13 . --format junit &gt; agentgovern-junit.xml || true'
-        sh 'npx --yes agentgovern@0.9.13 . --fail-on high'
+        sh 'npx --yes agentgovern@0.10.0 . --format junit &gt; agentgovern-junit.xml || true'
+        sh 'npx --yes agentgovern@0.10.0 . --fail-on high'
       }
     }
   }
@@ -232,9 +232,9 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
   </div>
   <div data-label="Azure Pipelines">
 <div class="codeblock" data-lang="yaml"><div class="codeblock-bar"><span class="codeblock-label"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 4C6.5 4 6 5 6 6.5v2C6 10 5 11.5 3.5 12 5 12.5 6 14 6 15.5v2C6 19 6.5 20 8.5 20"/><path d="M15.5 4c2 0 2.5 1 2.5 2.5v2c0 1.5 1 3 2.5 3.5-1.5.5-2.5 2-2.5 3.5v2c0 1.5-.5 2.5-2.5 2.5"/></svg>azure-pipelines.yml</span><button class="copy" type="button" data-copy aria-label="Copy this code"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 8.5h11v11h-11z"/><path d="M5 15.5V4.5h11"/></svg><span class="copy-label">Copy</span></button></div><pre><code><span class="tk-key">steps</span>:
-  - <span class="tk-key">script</span>: <span class="tk-str">npx --yes agentgovern@0.9.13 . --format junit &gt; agentgovern-junit.xml || true</span>
+  - <span class="tk-key">script</span>: <span class="tk-str">npx --yes agentgovern@0.10.0 . --format junit &gt; agentgovern-junit.xml || true</span>
     <span class="tk-key">displayName</span>: <span class="tk-str">Write the report</span>
-  - <span class="tk-key">script</span>: <span class="tk-str">npx --yes agentgovern@0.9.13 . --fail-on high</span>
+  - <span class="tk-key">script</span>: <span class="tk-str">npx --yes agentgovern@0.10.0 . --fail-on high</span>
     <span class="tk-key">displayName</span>: <span class="tk-str">Agent config check</span>
   - <span class="tk-key">task</span>: <span class="tk-str">PublishTestResults@2</span>
     <span class="tk-key">condition</span>: <span class="tk-str">succeededOrFailed()</span>
@@ -247,8 +247,8 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
 <span class="tk-key">phases</span>:
   <span class="tk-key">build</span>:
     <span class="tk-key">commands</span>:
-      - npx --yes agentgovern@0.9.13 . --format junit &gt; agentgovern-junit.xml || true
-      - npx --yes agentgovern@0.9.13 . --fail-on high
+      - npx --yes agentgovern@0.10.0 . --format junit &gt; agentgovern-junit.xml || true
+      - npx --yes agentgovern@0.10.0 . --fail-on high
 <span class="tk-key">reports</span>:
   <span class="tk-key">agentgovern</span>:
     <span class="tk-key">files</span>:
@@ -263,10 +263,10 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
       - <span class="tk-key">image</span>: <span class="tk-str">cimg/node:22.12</span>
     <span class="tk-key">steps</span>:
       - checkout
-      - <span class="tk-key">run</span>: <span class="tk-str">npx --yes agentgovern@0.9.13 . --format junit &gt; agentgovern-junit.xml || true</span>
+      - <span class="tk-key">run</span>: <span class="tk-str">npx --yes agentgovern@0.10.0 . --format junit &gt; agentgovern-junit.xml || true</span>
       - <span class="tk-key">store_test_results</span>:
           <span class="tk-key">path</span>: <span class="tk-str">agentgovern-junit.xml</span>
-      - <span class="tk-key">run</span>: <span class="tk-str">npx --yes agentgovern@0.9.13 . --fail-on high</span>
+      - <span class="tk-key">run</span>: <span class="tk-str">npx --yes agentgovern@0.10.0 . --fail-on high</span>
 <span class="tk-key">workflows</span>:
   <span class="tk-key">check</span>:
     <span class="tk-key">jobs</span>: <span class="tk-str">[agent-config-check]</span></code></pre></div>
@@ -281,7 +281,7 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
 <p>The repository ships a hook. It checks only the MCP, agent, skill and instruction files in the commit, runs the npm package pinned to the same version as <code>rev</code>, and needs Node 20 or later on the path.</p>
 <div class="codeblock" data-lang="yaml"><div class="codeblock-bar"><span class="codeblock-label"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 4C6.5 4 6 5 6 6.5v2C6 10 5 11.5 3.5 12 5 12.5 6 14 6 15.5v2C6 19 6.5 20 8.5 20"/><path d="M15.5 4c2 0 2.5 1 2.5 2.5v2c0 1.5 1 3 2.5 3.5-1.5.5-2.5 2-2.5 3.5v2c0 1.5-.5 2.5-2.5 2.5"/></svg>.pre-commit-config.yaml</span><button class="copy" type="button" data-copy aria-label="Copy this code"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 8.5h11v11h-11z"/><path d="M5 15.5V4.5h11"/></svg><span class="copy-label">Copy</span></button></div><pre><code><span class="tk-key">repos</span>:
   - <span class="tk-key">repo</span>: <span class="tk-str">https://github.com/akshay1410/agentgovern</span>
-    <span class="tk-key">rev</span>: <span class="tk-str">v0.9.13</span>
+    <span class="tk-key">rev</span>: <span class="tk-str">v0.10.0</span>
     <span class="tk-key">hooks</span>:
       - <span class="tk-key">id</span>: <span class="tk-str">agentgovern</span></code></pre></div>
 <p>To scan the whole project on every commit instead, use a local hook:</p>
@@ -290,7 +290,7 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
     <span class="tk-key">hooks</span>:
       - <span class="tk-key">id</span>: <span class="tk-str">agentgovern</span>
         <span class="tk-key">name</span>: <span class="tk-str">Agent config check</span>
-        <span class="tk-key">entry</span>: <span class="tk-str">npx --yes agentgovern@0.9.13 . --fail-on high</span>
+        <span class="tk-key">entry</span>: <span class="tk-str">npx --yes agentgovern@0.10.0 . --fail-on high</span>
         <span class="tk-key">language</span>: <span class="tk-str">system</span>
         <span class="tk-key">pass_filenames</span>: <span class="tk-str">false</span>
         <span class="tk-key">files</span>: <span class="tk-str">(^|/)(mcp\.json|settings\.json)$</span></code></pre></div>
@@ -334,14 +334,14 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
     <span class="tk-key">"agentgovern"</span>: {
       <span class="tk-key">"type"</span>: <span class="tk-str">"stdio"</span>,
       <span class="tk-key">"command"</span>: <span class="tk-str">"npx"</span>,
-      <span class="tk-key">"args"</span>: [<span class="tk-str">"-y"</span>, <span class="tk-str">"agentgovern@0.9.13"</span>, <span class="tk-str">"mcp"</span>]
+      <span class="tk-key">"args"</span>: [<span class="tk-str">"-y"</span>, <span class="tk-str">"agentgovern@0.10.0"</span>, <span class="tk-str">"mcp"</span>]
     }
   }
 }</code></pre></div>
 <p>Open Copilot Chat in agent mode, then ask: <em>Check my MCP setup with agentgovern.</em></p>
   </div>
   <div data-label="Claude Code">
-<div class="codeblock" data-lang="bash"><div class="codeblock-bar"><span class="codeblock-label"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3.5 5h17v14h-17z"/><path d="M7 10l3 2.5L7 15"/><path d="M12.5 15h4.5"/></svg>Terminal</span><button class="copy" type="button" data-copy aria-label="Copy this code"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 8.5h11v11h-11z"/><path d="M5 15.5V4.5h11"/></svg><span class="copy-label">Copy</span></button></div><pre><code><span class="tk-cmd">claude</span> mcp add agentgovern -- npx <span class="tk-flag">-y</span> agentgovern@0.9.13 mcp</code></pre></div>
+<div class="codeblock" data-lang="bash"><div class="codeblock-bar"><span class="codeblock-label"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3.5 5h17v14h-17z"/><path d="M7 10l3 2.5L7 15"/><path d="M12.5 15h4.5"/></svg>Terminal</span><button class="copy" type="button" data-copy aria-label="Copy this code"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.5 8.5h11v11h-11z"/><path d="M5 15.5V4.5h11"/></svg><span class="copy-label">Copy</span></button></div><pre><code><span class="tk-cmd">claude</span> mcp add agentgovern -- npx <span class="tk-flag">-y</span> agentgovern@0.10.0 mcp</code></pre></div>
 <p>Then ask: <em>Check my MCP setup.</em></p>
   </div>
   <div data-label="Claude Desktop or Cursor">
@@ -350,14 +350,14 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
   <span class="tk-key">"mcpServers"</span>: {
     <span class="tk-key">"agentgovern"</span>: {
       <span class="tk-key">"command"</span>: <span class="tk-str">"npx"</span>,
-      <span class="tk-key">"args"</span>: [<span class="tk-str">"-y"</span>, <span class="tk-str">"agentgovern@0.9.13"</span>, <span class="tk-str">"mcp"</span>]
+      <span class="tk-key">"args"</span>: [<span class="tk-str">"-y"</span>, <span class="tk-str">"agentgovern@0.10.0"</span>, <span class="tk-str">"mcp"</span>]
     }
   }
 }</code></pre></div>
 <p>Restart the app. Some clients start the server outside your project, so name the folder or paste the config in your question.</p>
   </div>
 </div>
-<p>Any other client that can start an MCP server over standard input and output works the same way: the command is <code>npx -y agentgovern@0.9.13 mcp</code>.</p>
+<p>Any other client that can start an MCP server over standard input and output works the same way: the command is <code>npx -y agentgovern@0.10.0 mcp</code>.</p>
 
 <h2>What the assistant can call</h2>
 <table class="plain">
@@ -429,6 +429,11 @@ LOW    APC-TK-006  User token with a client, but no actor recorded
     <tr><th scope="row"><code>agentgovern fix</code></th><td>The exact change for each finding, as <code>-</code> and <code>+</code> lines. It never edits a file, and says when a change needs your decision, such as which version to pin.</td></tr>
     <tr><th scope="row"><code>agentgovern probe</code></th><td>Opt in: lists the tools each server offers, and how many tokens their definitions add to the model's context. It shows the command or address and asks before each server (or use <code>--yes</code>). It starts the command as you, with no secrets from your shell, asks only for the tool list, and never calls a tool or a model. It also flags auto-approved tools that look like they change things, and hidden characters in tool definitions.</td></tr>
     <tr><th scope="row"><code>agentgovern packages</code></th><td>Opt in: looks up the npm and Python packages your servers launch with in public records. OSV gives known vulnerabilities and reports of malicious packages; the registry gives install scripts, deprecation, withdrawn releases and a missing source link. It lists the names and versions first and asks before it sends them (or use <code>--yes</code>). It sends nothing else, never installs or runs a package, and shows only short cleaned excerpts of text a package author wrote. Most malicious packages are reported only after they were used, so a clean result is not proof. Options: <code>--fail-on</code>, <code>--format json</code>.</td></tr>
+    <tr><th scope="row"><code>agentgovern history</code></th><td>Reads the session and history files that Claude Code, Codex, Gemini CLI, opencode, Aider and your shell keep on disk, and counts the credentials in them. Local files only. It shows kinds and counts, never a value, and changes nothing. Options: <code>--home</code>, <code>--path</code>, <code>--format json</code>, <code>--fail-on</code>. A clean result is not proof.</td></tr>
+    <tr><th scope="row"><code>agentgovern blast</code></th><td>Works out from the config what a hijacked agent could reach: where outside text comes in, what private data it could read, how data could leave and what runs without asking. A worst case, not a test. Options: <code>--format text|markdown|mermaid|json</code>, <code>--user</code>.</td></tr>
+    <tr><th scope="row"><code>agentgovern vet</code></th><td>Reads a folder, <code>github:owner/repo</code> or <code>npm:package</code> before you install it: agent configs, instruction files, install scripts and risky patterns in scripts. It never installs or runs anything. A folder is read offline; GitHub and npm targets fetch text files, send only the names, and ask first (or use <code>--yes</code>). Exit code 1 on a high finding. A clean result is not proof.</td></tr>
+    <tr><th scope="row"><code>agentgovern harden</code></th><td>Prints strict starter settings for Claude Code and Codex. <code>--write</code> creates the files that do not exist yet and never overwrites one. Run <code>agentgovern .</code> afterwards to check the result.</td></tr>
+    <tr><th scope="row"><code>agentgovern badge</code></th><td>Grades the config files A to F from the findings only, and writes an SVG badge with <code>-o</code>. The badge is drawn locally, so no outside service sees the grade.</td></tr>
     <tr><th scope="row"><code>agentgovern --judge</code></th><td>Opt in: asks a model you choose to read skill and instruction files and point at lines that look like steering, which fixed wording rules cannot judge (<a href="../rules/#APC-AP-008">APC-AP-008</a>). It uses any OpenAI-compatible endpoint, Ollama on this machine by default: <code>--judge-model</code>, <code>--judge-url</code>, and <code>APC_JUDGE_API_KEY</code> for a key. It sends the text of those files with credential lines and hidden characters removed, and asks first for any host that is not this machine (https only). It only adds findings, at most medium, and accepts only a fixed list of categories and a short reason back. A file can try to steer the judge, so treat a flag as a reason to read the line, and a clean answer as no evidence of safety.</td></tr>
     <tr><th scope="row"><code>agentgovern explain APC-AZ-001</code></th><td>Why one rule exists, how to fix it, and the lines to add to <code>.apc.json</code> to silence it.</td></tr>
     <tr><th scope="row"><code>agentgovern ignore APC-CT-001 --server name --reason "why"</code></th><td>Add a suppression to <code>.apc.json</code>. A reason is required. Optional: <code>--file</code>, <code>--until 2026-12-31</code>, <code>--config path</code>.</td></tr>

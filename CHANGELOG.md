@@ -2,6 +2,14 @@
 
 All notable changes. The project is pre-1.0, so rules and output may change between 0.x releases. Dates are all 2026-12-18 up to 0.9.1, because the first nine versions were published on the first day.
 
+## 0.10.0
+
+- New `agentgovern history`: counts the credentials in the session and history files that Claude Code, Codex, Gemini CLI, opencode, Aider and your shell keep on disk. Local files only; it prints kinds and counts, never a value, and changes nothing.
+- New `agentgovern blast`: works out from the config what a hijacked agent could reach, how data could leave and what runs without asking, as text, markdown, a Mermaid chart or JSON.
+- New `agentgovern vet`: reads a folder, `github:owner/repo` or `npm:package` before you install it, for agent configs, hostile instruction files, install scripts and risky patterns in scripts. It never installs or runs anything. GitHub and npm targets fetch text files and ask first.
+- New `agentgovern harden`: prints strict starter settings for Claude Code and Codex, and writes them only where no file exists yet.
+- New `agentgovern badge`: an A to F grade from the findings, with an SVG badge drawn locally.
+
 ## 0.9.13
 
 - The server list now describes about 60 common servers (databases, clouds, search, chat, design, monitoring and automation tools), up from 27, so fewer read "Not recognised". Each entry's patterns are tested.

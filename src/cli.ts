@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,6 +26,11 @@ import { cannotProbe, describeAction, formatProbe, probeServer, type ProbeResult
 import { judgeEndpoint, judgeFiles, judgeable } from './judge';
 import { checkPackage, describeLookup, formatPackages, HOSTS, packageRef, worstSeverity, type PackageResult } from './packages';
 import { createInterface } from 'node:readline/promises';
+import { formatHistory, historySources, scanHistory } from './history';
+import { blastMarkdown, blastMermaid, blastRadius, formatBlast } from './core/blast';
+import { badgeSvg, gradeFindings } from './core/grade';
+import { HARDEN_NOTES, hardenFiles, type HardenAgent } from './core/harden';
+import { describeTarget, fetchGithub, fetchNpm, formatVet, hostsFor, parseVetTarget, readLocal, vetCollected, type Collected } from './vet';
 
 const HELP = `AgentGovern ${pkg.version} (alias: apc)
 Check MCP and agent config files against five governance controls.
@@ -59,6 +64,25 @@ Usage
                                     permission list to apc.lock.json
   agentgovern verify [paths] [--user] Exit 1 if any of them changed, was added or was removed
                                     since the lock was written (reads files only, runs nothing)
+  agentgovern history [--path dir] [--format text|json] [--fail-on high|medium|none]
+                                    Look for credentials in the session and history files that
+                                    Claude Code, Codex, Gemini CLI, opencode, Aider and your shell keep.
+                                    Reads local files only. Never prints a value. Changes nothing.
+  agentgovern blast [paths] [--user] [--format text|markdown|mermaid|json]
+                                    If this setup is hijacked: what the agent could reach and send out,
+                                    as a story and a graph. A worst case from the config, not a test.
+  agentgovern vet <github:owner/repo | npm:package[@version] | path> [--yes] [--fail-on high|medium|none]
+                                    Read a project or package before you install it: agent configs,
+                                    instructions, install scripts and risky patterns in scripts. A path
+                                    is read offline. github: and npm: fetch files after you confirm,
+                                    from api.github.com, raw.githubusercontent.com or registry.npmjs.org.
+                                    Nothing is installed or run. Exit 1 on a high finding by default.
+  agentgovern harden [--agent claude|codex|all] [--write]
+                                    Print a strict starting config for Claude Code and Codex. --write
+                                    creates a file only if it does not exist yet.
+  agentgovern badge [paths] [--user] [-o file.svg] [--format text|svg|json]
+                                    Grade the config files A to F and make a badge. Drawn locally.
+                                    The grade is config hygiene, not a safety certificate.
   agentgovern mcp                   Serve the checks to an AI client (VS Code, Claude, Cursor) over MCP.
                                     Read-only, no network, never calls a model. See agentgovern.org/connect.
 
@@ -287,7 +311,7 @@ function shownPath(cwd: string, abs: string): string {
   return abs === home || abs.startsWith(`${home}/`) ? `~${abs.slice(home.length)}` : abs;
 }
 
-const SUBCOMMANDS = ['probe', 'packages', 'fix', 'lock', 'verify', 'token', 'serve', 'rules', 'explain', 'redact', 'init', 'ignore', 'logs'];
+const SUBCOMMANDS = ['probe', 'packages', 'fix', 'lock', 'verify', 'token', 'serve', 'rules', 'explain', 'redact', 'init', 'ignore', 'logs', 'history', 'blast', 'vet', 'harden', 'badge'];
 
 function useColor(noColorFlag: boolean): boolean {
   return !noColorFlag && !process.env.NO_COLOR && Boolean(process.stdout.isTTY);
@@ -546,6 +570,236 @@ async function runPackages(args: string[]): Promise<void> {
   if (failOn !== 'none' && worst && rank.indexOf(worst) !== -1 && rank.indexOf(worst) <= rank.indexOf(failOn)) process.exitCode = 1;
 }
 
+function loadScanned(positionals: string[], user: boolean): ScanResult {
+  const cwd = process.cwd();
+  const targets = resolveTargets(positionals, { user, cwd });
+  if (targets.missing.length > 0) fail(`not found: ${targets.missing.join(', ')}`);
+  if (targets.files.length === 0) fail(NO_FILES);
+  const files: ConfigFile[] = [];
+  for (const abs of targets.files) {
+    const shown = shownPath(cwd, abs);
+    const path = shown.startsWith('..') ? abs : shown;
+    try {
+      files.push(parseConfig(path, readFileSync(abs, 'utf8'), { user: isUserScopePath(abs) }));
+    } catch (err) {
+      fail(`could not read ${shown}: ${(err as Error).message}`);
+    }
+  }
+  return applyConfig(scan(files), loadConfig(undefined, false), []);
+}
+
+function runHistory(args: string[]): void {
+  let parsed;
+  try {
+    parsed = parseArgs({
+      args,
+      allowPositionals: false,
+      options: {
+        home: { type: 'string' },
+        path: { type: 'string', multiple: true },
+        format: { type: 'string', default: 'text' },
+        'fail-on': { type: 'string', default: 'none' },
+        'no-color': { type: 'boolean', default: false },
+      },
+    });
+  } catch (err) {
+    return fail((err as Error).message);
+  }
+  if (parsed.values.format !== 'text' && parsed.values.format !== 'json') return fail('--format must be "text" or "json".');
+  const failOn = parsed.values['fail-on'] as string;
+  if (!['high', 'medium', 'low', 'none'].includes(failOn)) return fail('--fail-on must be high, medium, low or none.');
+  const home = parsed.values.home ? resolve(parsed.values.home) : homedir();
+  const sources = historySources(home);
+  for (const p of parsed.values.path ?? []) sources.push({ id: 'extra', label: 'Extra path', paths: [resolve(p)], anyExtension: true });
+  const report = scanHistory(sources);
+  if (parsed.values.format === 'json') {
+    process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+  } else {
+    process.stdout.write(`${formatHistory(report, { home, color: useColor(parsed.values['no-color']) })}\n`);
+  }
+  if (failOn === 'none' || report.severity === 'none') return;
+  if (failOn === 'high' ? report.severity === 'high' : true) process.exitCode = 1;
+}
+
+function runBlast(args: string[]): void {
+  let parsed;
+  try {
+    parsed = parseArgs({
+      args,
+      allowPositionals: true,
+      options: {
+        user: { type: 'boolean', default: false },
+        format: { type: 'string', default: 'text' },
+      },
+    });
+  } catch (err) {
+    return fail((err as Error).message);
+  }
+  const format = parsed.values.format;
+  if (!['text', 'markdown', 'mermaid', 'json'].includes(format as string)) return fail('--format must be text, markdown, mermaid or json.');
+  const report = blastRadius(loadScanned(parsed.positionals, parsed.values.user));
+  if (format === 'json') process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+  else if (format === 'mermaid') process.stdout.write(`${blastMermaid(report)}\n`);
+  else if (format === 'markdown') process.stdout.write(blastMarkdown(report));
+  else process.stdout.write(`${formatBlast(report)}\n`);
+}
+
+async function runVet(args: string[]): Promise<void> {
+  let parsed;
+  try {
+    parsed = parseArgs({
+      args,
+      allowPositionals: true,
+      options: {
+        yes: { type: 'boolean', default: false },
+        timeout: { type: 'string', default: '20' },
+        format: { type: 'string', default: 'text' },
+        'fail-on': { type: 'string', default: 'high' },
+      },
+    });
+  } catch (err) {
+    return fail((err as Error).message);
+  }
+  if (parsed.values.format !== 'text' && parsed.values.format !== 'json') return fail('--format must be "text" or "json".');
+  const failOn = parsed.values['fail-on'] as string;
+  if (!['high', 'medium', 'none'].includes(failOn)) return fail('--fail-on must be high, medium or none.');
+  const seconds = Number(parsed.values.timeout);
+  if (!Number.isFinite(seconds) || seconds < 1 || seconds > 120) return fail('--timeout must be between 1 and 120 seconds.');
+  const spec = parsed.positionals[0];
+  if (!spec || parsed.positionals.length > 1) return fail('usage: agentgovern vet <github:owner/repo | npm:package[@version] | path>');
+  const cwd = process.cwd();
+  let target;
+  try {
+    target = parseVetTarget(spec, (p) => existsSync(resolve(cwd, p)));
+  } catch (err) {
+    return fail((err as Error).message);
+  }
+  let collected: Collected;
+  let singleFile = false;
+  if (target.kind === 'local') {
+    try {
+      singleFile = statSync(resolve(cwd, target.path)).isFile();
+      collected = readLocal(target.path, cwd);
+    } catch (err) {
+      return fail((err as Error).message);
+    }
+  } else {
+    const interactive = Boolean(process.stdin.isTTY && process.stderr.isTTY);
+    if (!parsed.values.yes && !interactive) return fail('vet fetches files from the internet, so it asks first. Run it in a terminal, or pass --yes.');
+    if (!parsed.values.yes) {
+      process.stderr.write(`This will read files of ${describeTarget(target)} from ${hostsFor(target).join(' and ')}.\nNothing from this machine is sent except the request itself. Nothing is installed or run.\n`);
+      const rl = createInterface({ input: process.stdin, output: process.stderr });
+      try {
+        const answer = (await rl.question('Fetch it? [y/N] ')).trim().toLowerCase();
+        if (answer !== 'y' && answer !== 'yes') return fail('not approved, nothing was fetched.');
+      } finally {
+        rl.close();
+      }
+    }
+    const fetchFn = (url: string, init?: { headers?: Record<string, string>; signal?: AbortSignal }) => fetch(url, init);
+    try {
+      collected = target.kind === 'github' ? await fetchGithub(target, fetchFn, seconds * 1000) : await fetchNpm(target, fetchFn, seconds * 1000);
+    } catch (err) {
+      return fail((err as Error).message);
+    }
+  }
+  if (collected.files.length === 0) return fail('no readable text files found, so there is nothing to vet.');
+  const result = vetCollected(describeTarget(target), collected, { singleFile });
+  if (parsed.values.format === 'json') process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+  else process.stdout.write(`${formatVet(result)}\n`);
+  const sev = [...result.findings.map((f) => f.severity), ...result.extras.map((e) => e.severity)];
+  if (failOn !== 'none' && (sev.includes('high') || (failOn === 'medium' && sev.includes('medium')))) process.exitCode = 1;
+}
+
+function runHarden(args: string[]): void {
+  let parsed;
+  try {
+    parsed = parseArgs({
+      args,
+      allowPositionals: false,
+      options: {
+        agent: { type: 'string', default: 'all' },
+        write: { type: 'boolean', default: false },
+      },
+    });
+  } catch (err) {
+    return fail((err as Error).message);
+  }
+  const agent = parsed.values.agent as string;
+  if (!['claude', 'codex', 'all'].includes(agent)) return fail('--agent must be claude, codex or all.');
+  const files = hardenFiles(agent === 'all' ? ['claude', 'codex'] : [agent as HardenAgent]);
+  if (!parsed.values.write) {
+    if (files.length === 1 && files[0]) {
+      process.stderr.write(`agentgovern: ${files[0].path}: ${files[0].summary}\n`);
+      process.stdout.write(files[0].content);
+    } else {
+      for (const f of files) process.stdout.write(`# ${f.path}: ${f.summary}\n${f.content}\n`);
+    }
+    for (const n of HARDEN_NOTES) process.stderr.write(`agentgovern: ${n}\n`);
+    process.stderr.write('agentgovern: nothing was written. Add --write to create the files that do not exist yet.\n');
+    return;
+  }
+  let refused = 0;
+  for (const f of files) {
+    const dest = resolve(process.cwd(), f.path);
+    if (existsSync(dest)) {
+      refused += 1;
+      process.stderr.write(`agentgovern: ${f.path} already exists, so it was not changed. Print the starter with: agentgovern harden --agent ${f.agent}, and merge it by hand.\n`);
+      continue;
+    }
+    mkdirSync(dirname(dest), { recursive: true });
+    writeFileSync(dest, f.content);
+    process.stdout.write(`agentgovern: wrote ${f.path}\n`);
+  }
+  for (const n of HARDEN_NOTES) process.stderr.write(`agentgovern: ${n}\n`);
+  if (refused > 0) process.exitCode = 1;
+}
+
+function runBadge(args: string[]): void {
+  let parsed;
+  try {
+    parsed = parseArgs({
+      args,
+      allowPositionals: true,
+      options: {
+        user: { type: 'boolean', default: false },
+        output: { type: 'string', short: 'o' },
+        format: { type: 'string', default: 'text' },
+      },
+    });
+  } catch (err) {
+    return fail((err as Error).message);
+  }
+  const format = parsed.values.format;
+  if (!['text', 'svg', 'json'].includes(format as string)) return fail('--format must be text, svg or json.');
+  const result = loadScanned(parsed.positionals, parsed.values.user);
+  const grade = gradeFindings(result.findings);
+  const fileCount = result.files.length;
+  if (parsed.values.output) {
+    try {
+      mkdirSync(dirname(resolve(parsed.values.output)), { recursive: true });
+      writeFileSync(parsed.values.output, `${badgeSvg(grade)}\n`);
+    } catch (err) {
+      return fail(`could not write ${parsed.values.output}: ${(err as Error).message}`);
+    }
+  }
+  if (format === 'svg') {
+    process.stdout.write(`${badgeSvg(grade)}\n`);
+    return;
+  }
+  if (format === 'json') {
+    process.stdout.write(`${JSON.stringify({ ...grade, files: fileCount }, null, 2)}\n`);
+    return;
+  }
+  process.stdout.write(`Agent config grade: ${grade.grade} (${grade.score}/100): ${grade.high} high, ${grade.medium} medium, ${grade.low} low, in ${fileCount} file${fileCount === 1 ? '' : 's'} read.\n`);
+  process.stdout.write('This grades the config files read. It says nothing about the servers\' code, the model or how you use them.\n');
+  if (parsed.values.output) {
+    process.stdout.write(`Wrote ${parsed.values.output}. Embed it in a README:\n  ![Agent config grade](${parsed.values.output})\nThe badge is a picture of today's result. Regenerate it in CI to keep it true.\n`);
+  } else {
+    process.stdout.write('Make a badge: agentgovern badge -o agentgovern-badge.svg\n');
+  }
+}
+
 async function runJudge(files: ConfigFile[], scanned: ScanResult, opt: { url: string; model: string | undefined; yes: boolean; timeoutMs: number }): Promise<ScanResult> {
   if (!opt.model) return fail('--judge needs a model: pass --judge-model <id> or set APC_JUDGE_MODEL.');
   let endpoint;
@@ -617,6 +871,26 @@ async function main(): Promise<void> {
   }
   if (sub === 'logs') {
     runLogs(process.argv.slice(3));
+    return;
+  }
+  if (sub === 'history') {
+    runHistory(process.argv.slice(3));
+    return;
+  }
+  if (sub === 'blast') {
+    runBlast(process.argv.slice(3));
+    return;
+  }
+  if (sub === 'vet') {
+    void runVet(process.argv.slice(3)).catch((err: Error) => fail(err.message));
+    return;
+  }
+  if (sub === 'harden') {
+    runHarden(process.argv.slice(3));
+    return;
+  }
+  if (sub === 'badge') {
+    runBadge(process.argv.slice(3));
     return;
   }
   if (sub === 'token') {

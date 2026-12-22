@@ -3,8 +3,8 @@
 <p class="lead">One command in your assistant, one step in your pipeline, one line in your terminal. The same checks run in all three, on your machine, with no account and no API key.</p>
 
 <div class="plug-grid">
-  <div class="plug-card">{{icon:eye}}<h3>In your AI assistant</h3><p>Ask Copilot, Claude or Cursor to check its own setup. It calls the tool and reads you a short answer.</p><code class="way-cmd">npx -y agentgovern@0.9.13 mcp</code><a class="more" href="#assistants">Pick your assistant {{icon:arrow}}</a></div>
-  <div class="plug-card">{{icon:layers}}<h3>In your pipeline</h3><p>Fail a pull request on a high finding, and show the result in code scanning or the merge request.</p><code class="way-cmd">uses: akshay1410/agentgovern@v0.9.13</code><a class="more" href="#ci">Add it to CI {{icon:arrow}}</a></div>
+  <div class="plug-card">{{icon:eye}}<h3>In your AI assistant</h3><p>Ask Copilot, Claude or Cursor to check its own setup. It calls the tool and reads you a short answer.</p><code class="way-cmd">npx -y agentgovern@0.10.0 mcp</code><a class="more" href="#assistants">Pick your assistant {{icon:arrow}}</a></div>
+  <div class="plug-card">{{icon:layers}}<h3>In your pipeline</h3><p>Fail a pull request on a high finding, and show the result in code scanning or the merge request.</p><code class="way-cmd">uses: akshay1410/agentgovern@v0.10.0</code><a class="more" href="#ci">Add it to CI {{icon:arrow}}</a></div>
   <div class="plug-card">{{icon:terminal}}<h3>On your machine</h3><p>Scan a project or your home folder, get the exact fix, and keep a commit from adding a risky config.</p><code class="way-cmd">npx agentgovern .</code><a class="more" href="#local">Run it locally {{icon:arrow}}</a></div>
 </div>
 
@@ -22,13 +22,13 @@
     "agentgovern": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "agentgovern@0.9.13", "mcp"]
+      "args": ["-y", "agentgovern@0.10.0", "mcp"]
     }
   }
 }</code></pre>
   </div>
   <div data-label="Claude Code">
-<pre data-title="Terminal"><code class="lang-bash">claude mcp add agentgovern -- npx -y agentgovern@0.9.13 mcp</code></pre>
+<pre data-title="Terminal"><code class="lang-bash">claude mcp add agentgovern -- npx -y agentgovern@0.10.0 mcp</code></pre>
 <p>Start a session in your project and ask the question below.</p>
   </div>
   <div data-label="Claude Desktop">
@@ -37,7 +37,7 @@
   "mcpServers": {
     "agentgovern": {
       "command": "npx",
-      "args": ["-y", "agentgovern@0.9.13", "mcp"]
+      "args": ["-y", "agentgovern@0.10.0", "mcp"]
     }
   }
 }</code></pre>
@@ -48,7 +48,7 @@
   "mcpServers": {
     "agentgovern": {
       "command": "npx",
-      "args": ["-y", "agentgovern@0.9.13", "mcp"]
+      "args": ["-y", "agentgovern@0.10.0", "mcp"]
     }
   }
 }</code></pre>
@@ -57,7 +57,7 @@
 <p>Add this to <code>~/.codex/config.toml</code>.</p>
 <pre data-title="~/.codex/config.toml"><code class="lang-text">[mcp_servers.agentgovern]
 command = "npx"
-args = ["-y", "agentgovern@0.9.13", "mcp"]</code></pre>
+args = ["-y", "agentgovern@0.10.0", "mcp"]</code></pre>
   </div>
   <div data-label="Gemini CLI">
 <p>Add this under <code>mcpServers</code> in <code>~/.gemini/settings.json</code>.</p>
@@ -65,13 +65,13 @@ args = ["-y", "agentgovern@0.9.13", "mcp"]</code></pre>
   "mcpServers": {
     "agentgovern": {
       "command": "npx",
-      "args": ["-y", "agentgovern@0.9.13", "mcp"]
+      "args": ["-y", "agentgovern@0.10.0", "mcp"]
     }
   }
 }</code></pre>
   </div>
 </div>
-<p>Any other client that can start an MCP server over standard input and output works the same way: the command is <code>npx -y agentgovern@0.9.13 mcp</code>. Some clients start the server outside your project, so name the folder in your question.</p>
+<p>Any other client that can start an MCP server over standard input and output works the same way: the command is <code>npx -y agentgovern@0.10.0 mcp</code>. Some clients start the server outside your project, so name the folder in your question.</p>
 
 <h3>What your assistant can call</h3>
 <table class="plain">
@@ -107,7 +107,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: akshay1410/agentgovern@v0.9.13
+      - uses: akshay1410/agentgovern@v0.10.0
         with:
           fail-on: high
           upload-sarif: true</code></pre>
@@ -116,8 +116,8 @@ jobs:
 <pre data-title=".gitlab-ci.yml"><code class="lang-yaml">agent-config-check:
   image: node:22-alpine
   script:
-    - npx --yes agentgovern@0.9.13 . --format gitlab > gl-code-quality-report.json || true
-    - npx --yes agentgovern@0.9.13 . --fail-on high
+    - npx --yes agentgovern@0.10.0 . --format gitlab > gl-code-quality-report.json || true
+    - npx --yes agentgovern@0.10.0 . --fail-on high
   artifacts:
     when: always
     reports:
@@ -125,19 +125,19 @@ jobs:
   </div>
   <div data-label="Any other pipeline">
 <pre data-title="Terminal"><code class="lang-bash"># fail the build on a high-severity finding
-npx agentgovern@0.9.13 . --fail-on high
+npx agentgovern@0.10.0 . --fail-on high
 
 # a Markdown report to paste into a pull request
-npx agentgovern@0.9.13 . --format markdown
+npx agentgovern@0.10.0 . --format markdown
 
 # JUnit for Jenkins, Azure Pipelines, CodeBuild and CircleCI
-npx agentgovern@0.9.13 . --format junit > agentgovern-junit.xml</code></pre>
+npx agentgovern@0.10.0 . --format junit > agentgovern-junit.xml</code></pre>
   </div>
   <div data-label="pre-commit">
 <p>Checks only the agent config, skill and instruction files in the commit. Needs Node 20 or later.</p>
 <pre data-title=".pre-commit-config.yaml"><code class="lang-yaml">repos:
   - repo: https://github.com/akshay1410/agentgovern
-    rev: v0.9.13
+    rev: v0.10.0
     hooks:
       - id: agentgovern</code></pre>
   </div>

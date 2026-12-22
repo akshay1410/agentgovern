@@ -167,6 +167,9 @@
         <li>{{icon:code}}<span><strong>Text, JSON or Markdown</strong>Paste a report into a pull request or a ticket.</span></li>
         <li>{{icon:check}}<span><strong>The exact change, not just the problem</strong><code>agentgovern fix</code> prints before and after lines. It never edits a file.</span></li>
         <li>{{icon:eye}}<span><strong>See what a server offers</strong><code>agentgovern probe</code> lists its tools and how many tokens they cost. Opt-in: it asks before each server.</span></li>
+        <li>{{icon:eye}}<span><strong>What a hijack could reach</strong><code>agentgovern blast</code> works out from the config what a poisoned page or issue could make an agent read and send. A worst case, not a test.</span></li>
+        <li>{{icon:key}}<span><strong>Credentials your agents remember</strong><code>agentgovern history</code> counts the keys sitting in session and shell history files. It prints kinds and counts, never a value.</span></li>
+        <li>{{icon:check}}<span><strong>Look before you install</strong><code>agentgovern vet</code> reads a repository or npm package for hostile instructions and install scripts without installing or running anything.</span></li>
         <li>{{icon:key}}<span><strong>Tokens stay private</strong>Piped in, read locally, never printed.</span></li>
       </ul>
       <p class="mt"><a class="btn" href="use/#reference">Read the CLI guide {{icon:arrow}}</a></p>
@@ -225,7 +228,7 @@
 { "servers": { "agentgovern": {
     "type": "stdio",
     "command": "npx",
-    "args": ["-y", "agentgovern@0.9.13", "mcp"] } } }
+    "args": ["-y", "agentgovern@0.10.0", "mcp"] } } }
 
 <span class="p">You</span>      Check my MCP setup with agentgovern.
 <span class="p">Copilot</span>  <span class="c">calls check_config, then summarises:</span>
@@ -261,7 +264,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: akshay1410/agentgovern@v0.9.13
+      - uses: akshay1410/agentgovern@v0.10.0
         with:
           fail-on: high
           upload-sarif: true
@@ -407,7 +410,7 @@ jobs:
       <h2>Quick answers.</h2>
     </div>
     <div class="faq">
-      <details><summary>Does my config or token leave my device?</summary><p>No. The check page carries a content policy that blocks every network connection, and the command line makes no network calls, apart from <code>agentgovern probe</code>, <code>agentgovern packages</code> and <code>--judge</code>, which you must ask for and which ask first. They send, in turn, a request to a server you configured, package names and versions, and instruction text with credentials removed. There is no server to send anything to.</p></details>
+      <details><summary>Does my config or token leave my device?</summary><p>No. The check page carries a content policy that blocks every network connection, and the command line makes no network calls, apart from <code>agentgovern probe</code>, <code>agentgovern packages</code>, <code>agentgovern vet</code> on a GitHub or npm target and <code>--judge</code>, which you must ask for and which ask first. They send, in turn, a request to a server you configured, package names and versions, a repository or package name, and instruction text with credentials removed. There is no server to send anything to.</p></details>
       <details><summary>Does a clean result mean my setup is safe?</summary><p>No. The tool gives indicators from the file you give it. It cannot see what runs, who is logged in, or what is in your logs. Read the Evidence control as "not assessable here".</p></details>
       <details><summary>Do I have to install anything? What is "apc"?</summary><p>No. <code>npx agentgovern</code> downloads and runs it in one step; put <code>npx</code> in front of any command you see on this site. If you will use it often, run <code>npm install -g agentgovern</code> once, then type <code>agentgovern</code> without <code>npx</code>. <code>apc</code> is a shorter name for the same program that comes with the install. You never need it.</p></details>
       <details><summary>Which config files does it read?</summary><p>MCP servers under <code>mcpServers</code> (Claude, Cursor, Windsurf, Gemini CLI), <code>servers</code> (VS Code), <code>mcp.servers</code>, and per-project entries in <code>~/.claude.json</code>. Also Codex (<code>.codex/config.toml</code>), OpenCode and Zed, the Claude Code permission files and hooks (<code>.claude/settings.json</code>), the chat approval settings in VS Code <code>settings.json</code>, and skill and instruction files such as <code>SKILL.md</code>, <code>AGENTS.md</code> and <code>CLAUDE.md</code>. See <a href="learn/">how it works</a>.</p></details>
